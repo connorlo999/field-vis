@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FIELD-VIS 05 // OP-1 × TouchDesigner × Abstract Liquid</title>
+  <title>FIELD-VIS 05 // Turbo D&amp;B Edition</title>
   <style>
     :root {
       --te-bg: #E5E5E0;
@@ -37,7 +37,7 @@
 
     body.dark-mode {
       --te-bg: #0E0F12;
-      --te-panel: #141518;
+      --te-panel: #161618;
       --te-well: #101114;
       --te-border: #2B2D34;
       --te-ink: #EAEAE6;
@@ -57,10 +57,7 @@
       --oled-bezel: #272930;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       margin: 0;
@@ -79,7 +76,6 @@
 
     .mono { font-family: var(--font-mono); }
 
-    /* Main Hardware Chassis Shell */
     #appShell {
       width: 100%;
       max-width: 1480px;
@@ -111,15 +107,8 @@
 
     .brand-wrap { display: flex; align-items: center; gap: 10px; }
     .brand-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      background: #1A1A1A;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      flex-shrink: 0;
+      width: 32px; height: 32px; border-radius: 8px; background: #1A1A1A;
+      display: flex; align-items: center; justify-content: center; position: relative; flex-shrink: 0;
     }
     .brand-ring { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--enc-orange); }
     .brand-dot  { width: 4px; height: 4px; border-radius: 50%; background: #FFFFFF; position: absolute; }
@@ -127,150 +116,61 @@
     .brand-sub   { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.11em; color: var(--te-muted); margin-top: 2px; }
 
     .te-well {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      background: var(--te-well);
-      padding: 4px;
-      border-radius: 9px;
-      border: 1px solid var(--te-border);
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--te-well); padding: 4px; border-radius: 9px; border: 1px solid var(--te-border);
     }
 
-    /* Tactile Physical Buttons */
     .te-btn {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--te-ink);
-      background: var(--te-btn-bg);
-      border: 1px solid var(--te-btn-border);
-      border-radius: 6px;
-      padding: 6px 10px;
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.04em;
+      color: var(--te-ink); background: var(--te-btn-bg); border: 1px solid var(--te-btn-border);
+      border-radius: 6px; padding: 6px 10px;
       box-shadow: 0 2px 0 var(--te-btn-shadow), inset 0 1px 0 var(--te-btn-inset);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       transition: transform 0.05s ease, box-shadow 0.05s ease, background-color 0.12s ease, color 0.12s ease;
     }
     .te-btn:hover { background: var(--te-btn-hover); }
-    .te-btn:active {
-      transform: translateY(2px);
-      box-shadow: 0 0 0 var(--te-btn-shadow), inset 0 1px 2px rgba(0, 0, 0, 0.18);
-    }
-    .te-btn.is-active {
-      background: var(--te-btn-active-bg);
-      color: var(--te-btn-active-fg);
-      border-color: var(--te-btn-active-bg);
-      box-shadow: 0 2px 0 #000000;
-    }
-    .te-btn-orange {
-      background: var(--enc-orange);
-      color: #FFFFFF;
-      border-color: #D4471A;
-      box-shadow: 0 2px 0 #A83410, inset 0 1px 0 rgba(255, 255, 255, 0.35);
-    }
+    .te-btn:active { transform: translateY(2px); box-shadow: 0 0 0 var(--te-btn-shadow), inset 0 1px 2px rgba(0, 0, 0, 0.18); }
+    .te-btn.is-active { background: var(--te-btn-active-bg); color: var(--te-btn-active-fg); border-color: var(--te-btn-active-bg); box-shadow: 0 2px 0 #000000; }
+    .te-btn-orange { background: var(--enc-orange); color: #FFFFFF; border-color: #D4471A; box-shadow: 0 2px 0 #A83410, inset 0 1px 0 rgba(255, 255, 255, 0.35); }
     .te-btn-orange:hover { background: #FF6F3E; }
-    .te-btn-blue {
-      background: #3B8EEB;
-      color: #FFFFFF;
-      border-color: #2671C7;
-      box-shadow: 0 2px 0 #1B5599, inset 0 1px 0 rgba(255, 255, 255, 0.35);
-    }
+    .te-btn-blue { background: #3B8EEB; color: #FFFFFF; border-color: #2671C7; box-shadow: 0 2px 0 #1B5599, inset 0 1px 0 rgba(255, 255, 255, 0.35); }
     .te-btn-blue:hover { background: #4EA4FF; }
 
-    /* Recessed Status LEDs */
     .led {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #8E8E88;
-      display: inline-block;
-      flex-shrink: 0;
-      box-shadow: inset 0 1px 1px rgba(0,0,0,0.25);
-      transition: background-color 0.08s, box-shadow 0.08s;
+      width: 6px; height: 6px; border-radius: 50%; background: #8E8E88; display: inline-block; flex-shrink: 0;
+      box-shadow: inset 0 1px 1px rgba(0,0,0,0.25); transition: background-color 0.06s, box-shadow 0.06s;
     }
     .led.on-orange { background: var(--enc-orange); box-shadow: 0 0 7px var(--enc-orange); }
     .led.on-blue   { background: var(--enc-blue);   box-shadow: 0 0 7px var(--enc-blue); }
     .led.on-mint   { background: var(--led-mint);   box-shadow: 0 0 7px var(--led-mint); }
 
     .status-strip {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--te-status-bg);
-      border: 1px solid var(--te-border);
-      border-radius: 7px;
-      padding: 5px 10px;
-      font-family: var(--font-mono);
-      font-size: 9.5px;
-      color: var(--te-status-fg);
+      display: flex; align-items: center; gap: 10px;
+      background: var(--te-status-bg); border: 1px solid var(--te-border);
+      border-radius: 7px; padding: 5px 10px; font-family: var(--font-mono); font-size: 9.5px; color: var(--te-status-fg);
     }
     .status-item { display: inline-flex; align-items: center; gap: 5px; }
 
-    /* Color Style / Palette Selector Strip */
-    #paletteBar {
-      padding: 7px 12px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    #palettePills {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      flex: 1;
-    }
+    /* Color Style Bar */
+    #paletteBar { padding: 7px 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    #palettePills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: 1; }
     .pal-btn { padding: 5px 9px; font-size: 9.5px; gap: 6px; }
     .pal-dots { display: inline-flex; align-items: center; gap: 2.5px; }
     .pal-dot  { width: 6px; height: 6px; border-radius: 50%; border: 0.5px solid rgba(0, 0, 0, 0.25); }
 
-    /* Recessed Pitch-Black High-DPI OLED Display */
+    /* OLED Display */
     #oledContainer {
-      position: relative;
-      width: 100%;
-      flex: 1 1 auto;
-      min-height: 340px;
-      height: 54vh;
-      max-height: 640px;
-      background: var(--oled);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow:
-        inset 0 0 0 1px rgba(255, 255, 255, 0.08),
-        0 0 0 4px var(--oled-bezel),
-        0 12px 30px rgba(0, 0, 0, 0.26);
-      cursor: crosshair;
-      touch-action: none;
+      position: relative; width: 100%; flex: 1 1 auto; min-height: 320px; height: 52vh; max-height: 620px;
+      background: var(--oled); border-radius: 16px; overflow: hidden;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 0 4px var(--oled-bezel), 0 12px 30px rgba(0, 0, 0, 0.26);
+      cursor: crosshair; touch-action: none;
     }
-    #oledContainer.drag-over {
-      outline: 3px dashed var(--enc-orange);
-      outline-offset: -6px;
-    }
-    #visCanvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
+    #oledContainer.drag-over { outline: 3px dashed var(--enc-orange); outline-offset: -6px; }
+    #visCanvas { display: block; width: 100%; height: 100%; }
 
-    /* OLED HUD Overlays */
     .oled-hud-tl {
-      pointer-events: none;
-      position: absolute;
-      top: 12px;
-      left: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.06em;
-      z-index: 10;
-      flex-wrap: wrap;
+      pointer-events: none; position: absolute; top: 12px; left: 14px;
+      display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; z-index: 10; flex-wrap: wrap;
     }
     .hud-code  { background: var(--enc-orange); color: #000000; font-weight: 700; padding: 2px 6px; border-radius: 3px; }
     .hud-bank  { background: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.88); font-size: 9.5px; padding: 2px 6px; border-radius: 3px; }
@@ -279,63 +179,26 @@
     .hud-pal   { color: rgba(255, 255, 255, 0.55); font-size: 10px; }
 
     .oled-hud-tr {
-      pointer-events: none;
-      position: absolute;
-      top: 12px;
-      right: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: rgba(255, 255, 255, 0.72);
-      z-index: 10;
+      pointer-events: none; position: absolute; top: 12px; right: 14px;
+      display: flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 10px; color: rgba(255, 255, 255, 0.72); z-index: 10;
     }
     .hud-badge { background: rgba(255, 255, 255, 0.1); padding: 2px 6px; border-radius: 3px; }
-    .hud-auto {
-      display: none;
-      background: rgba(66, 245, 188, 0.16);
-      color: var(--led-mint);
-      border: 1px solid rgba(66, 245, 188, 0.45);
-      padding: 2px 6px;
-      border-radius: 3px;
-    }
+    .hud-auto { display: none; background: rgba(66, 245, 188, 0.16); color: var(--led-mint); border: 1px solid rgba(66, 245, 188, 0.45); padding: 2px 6px; border-radius: 3px; }
     .hud-auto.show { display: inline-block; }
-    .hud-meter { width: 56px; height: 7px; background: rgba(255, 255, 255, 0.12); border-radius: 2px; overflow: hidden; }
-    #hudEnergyBar { height: 100%; width: 10%; background: var(--enc-orange); transition: width 0.06s linear; }
+    .hud-meter { width: 52px; height: 7px; background: rgba(255, 255, 255, 0.12); border-radius: 2px; overflow: hidden; }
+    #hudBassBar   { height: 100%; width: 10%; background: var(--enc-orange); transition: width 0.04s linear; }
+    #hudEnergyBar { height: 100%; width: 10%; background: var(--enc-blue); transition: width 0.05s linear; }
 
     #oledToast {
-      pointer-events: none;
-      position: absolute;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(0, 0, 0, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #FFFFFF;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      padding: 6px 14px;
-      border-radius: 999px;
-      opacity: 0;
-      transition: opacity 0.2s ease;
-      z-index: 20;
-      white-space: nowrap;
+      pointer-events: none; position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.88); border: 1px solid rgba(255, 255, 255, 0.24); color: #FFFFFF;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; padding: 6px 14px; border-radius: 999px;
+      opacity: 0; transition: opacity 0.2s ease; z-index: 20; white-space: nowrap;
     }
 
-    /* Initial Engage Overlay */
     #startOverlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
-      z-index: 25;
+      position: absolute; inset: 0; background: rgba(0, 0, 0, 0.78);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; text-align: center; z-index: 25;
     }
     #startOverlay.hidden { display: none; }
     .start-dots { display: flex; gap: 8px; margin-bottom: 14px; }
@@ -343,73 +206,45 @@
     .start-title { font-family: var(--font-mono); color: #FFFFFF; font-size: 16px; font-weight: 700; letter-spacing: 0.12em; margin: 0 0 8px 0; }
     .start-desc  { font-family: var(--font-mono); color: rgba(255, 255, 255, 0.68); font-size: 11px; max-width: 540px; line-height: 1.65; margin: 0 0 20px 0; }
 
-    /* Fullscreen Live Mode Hover HUD */
     #liveHoverHud {
-      display: none;
-      position: absolute;
-      bottom: 16px;
-      right: 16px;
-      z-index: 30;
-      align-items: center;
-      gap: 8px;
-      opacity: 0;
-      transition: opacity 0.2s ease;
+      display: none; position: absolute; bottom: 16px; right: 16px; z-index: 30;
+      align-items: center; gap: 8px; opacity: 0; transition: opacity 0.2s ease;
     }
     body.live-mode { overflow: hidden; background: #000000; }
-    body.live-mode #topBar,
-    body.live-mode #paletteBar,
-    body.live-mode #controlDeck { display: none !important; }
+    body.live-mode #topBar, body.live-mode #paletteBar, body.live-mode #controlDeck { display: none !important; }
     body.live-mode #appShell { padding: 0; max-width: none; height: 100vh; gap: 0; }
     body.live-mode #oledContainer { border-radius: 0; height: 100vh; max-height: none; box-shadow: none; }
     body.live-mode #liveHoverHud { display: flex; }
     body.live-mode #oledContainer:hover #liveHoverHud { opacity: 1; }
 
     .live-pill {
-      background: rgba(0, 0, 0, 0.8);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      font-family: var(--font-mono);
-      font-size: 10px;
-      font-weight: 700;
-      padding: 6px 11px;
-      border-radius: 7px;
-      cursor: pointer;
+      background: rgba(0, 0, 0, 0.8); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.28);
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700; padding: 6px 11px; border-radius: 7px; cursor: pointer;
     }
     .live-pill.orange { background: var(--enc-orange); border-color: var(--enc-orange); }
 
     /* Bottom Control Deck */
-    #controlDeck {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      gap: 10px;
-    }
+    #controlDeck { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 10px; }
     .col-enc { grid-column: span 4; }
     .col-scn { grid-column: span 5; }
     .col-fx  { grid-column: span 3; }
 
     @media (max-width: 1100px) {
       .col-enc, .col-scn, .col-fx { grid-column: span 12; }
-      #oledContainer { height: 44vh; min-height: 280px; }
+      #oledContainer { height: 42vh; min-height: 260px; }
     }
 
     .mod-pad { padding: 11px 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 9px; }
     .mod-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .mod-label { font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.1em; color: var(--te-muted); }
 
-    /* 4 OP-1 Field Rotary Encoders */
     .knobs-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding-top: 4px; }
     .knob-wrap { display: flex; flex-direction: column; align-items: center; gap: 5px; touch-action: none; cursor: ns-resize; }
     .knob-dial { position: relative; width: 58px; height: 58px; display: flex; align-items: center; justify-content: center; }
     .knob-svg  { width: 58px; height: 58px; transform: rotate(-90deg); }
     .knob-cap {
-      position: absolute;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      padding-top: 5px;
+      position: absolute; width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: flex-start; justify-content: center; padding-top: 5px;
       box-shadow: 0 4px 8px rgba(0, 0, 0, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.45);
       transition: transform 0.03s linear;
     }
@@ -419,7 +254,6 @@
     .knob-sub  { font-family: var(--font-mono); font-size: 8px; color: var(--te-muted); }
     .knob-val  { font-family: var(--font-mono); font-size: 9.5px; font-weight: 700; margin-top: 1px; }
 
-    /* Bank Selector & Scene Matrix */
     .bank-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
     .bank-pills { display: inline-flex; gap: 4px; background: var(--te-well); padding: 3px; border-radius: 7px; border: 1px solid var(--te-border); }
     .bank-btn { font-family: var(--font-mono); font-size: 9px; font-weight: 700; padding: 4px 8px; border-radius: 5px; border: none; background: transparent; color: var(--te-muted); cursor: pointer; }
@@ -430,7 +264,6 @@
     .scene-btn-top { width: 100%; display: flex; align-items: center; justify-content: space-between; font-size: 8.5px; opacity: 0.72; }
     .scene-btn-name { font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; text-align: left; }
 
-    /* Transition & Audio Deck */
     .trans-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
     .trans-btn { padding: 5px 4px; font-size: 8.5px; }
     .trigger-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
@@ -441,73 +274,51 @@
     .source-panel.hidden { display: none; }
 
     input[type="range"].te-slider {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 5px;
-      background: var(--te-knob-track);
-      border-radius: 999px;
-      outline: none;
-      cursor: pointer;
+      -webkit-appearance: none; appearance: none; width: 100%; height: 5px;
+      background: var(--te-knob-track); border-radius: 999px; outline: none; cursor: pointer;
     }
     input[type="range"].te-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      background: var(--te-ink);
-      border: 2px solid var(--te-panel);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      -webkit-appearance: none; appearance: none; width: 13px; height: 13px; border-radius: 50%;
+      background: var(--te-ink); border: 2px solid var(--te-panel); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
     }
-
     .file-name { font-family: var(--font-mono); font-size: 9px; color: var(--te-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
   </style>
 </head>
 <body>
   <div id="appShell">
 
-    <!-- TOP HARDWARE HEADER -->
+    <!-- TOP HARDWARE BAR -->
     <header id="topBar" class="te-module">
       <div class="brand-wrap">
-        <div class="brand-icon">
-          <div class="brand-ring"></div>
-          <div class="brand-dot"></div>
-        </div>
+        <div class="brand-icon"><div class="brand-ring"></div><div class="brand-dot"></div></div>
         <div>
-          <div class="brand-title">FIELD-VIS 05</div>
+          <div class="brand-title">FIELD-VIS 05 // TURBO D&amp;B</div>
           <div class="brand-sub">OP-1 × TOUCHDESIGNER × ABSTRACT LIQUID</div>
         </div>
       </div>
 
-      <!-- Audio Source Switcher -->
       <div class="te-well">
-        <button data-source="synth" class="source-btn te-btn is-active">
-          <span class="led on-orange"></span>DEMO SYNTH
-        </button>
-        <button data-source="mic" class="source-btn te-btn">
-          <span class="led"></span>MIC / LINE
-        </button>
-        <button data-source="file" class="source-btn te-btn">
-          <span class="led"></span>AUDIO FILE
-        </button>
+        <button data-source="synth" class="source-btn te-btn is-active"><span class="led on-orange"></span>DEMO SYNTH</button>
+        <button data-source="mic" class="source-btn te-btn"><span class="led"></span>MIC / LINE</button>
+        <button data-source="file" class="source-btn te-btn"><span class="led"></span>AUDIO FILE</button>
       </div>
 
-      <!-- Telemetry LEDs, Theme & Live Projection -->
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <div class="status-strip">
           <span class="status-item"><span id="ledAudio" class="led"></span>AUDIO</span>
-          <span class="status-item"><span id="ledBeat" class="led"></span>BEAT</span>
+          <span class="status-item"><span id="ledKick" class="led"></span>KICK</span>
+          <span class="status-item"><span id="ledSnare" class="led"></span>SNR</span>
           <button id="btnMidiConnect" style="background:none;border:none;padding:0;cursor:pointer;font:inherit;color:inherit;" class="status-item" title="Click to connect Web MIDI">
             <span id="ledMidi" class="led"></span>MIDI
           </button>
         </div>
-        <button id="btnThemeToggle" class="te-btn" title="Toggle Dark / Light Hardware Theme (D)">
-          ☾ DARK [D]
-        </button>
-        <button id="btnLiveMode" class="te-btn" title="Fullscreen Live Projection Mode (F)">
-          ⛶ LIVE MODE [F]
-        </button>
+        <div class="status-strip" title="Global Input Sensitivity / Gain Boost">
+          <span style="font-weight:700;">SENS</span>
+          <input id="globalSensSlider" type="range" min="0.5" max="4.0" step="0.05" value="1.8" class="te-slider" style="width:68px;" />
+          <span id="globalSensVal" style="min-width:28px;text-align:right;">1.8×</span>
+        </div>
+        <button id="btnThemeToggle" class="te-btn" title="Toggle Dark / Light Hardware Theme (D)">☾ DARK [D]</button>
+        <button id="btnLiveMode" class="te-btn" title="Fullscreen Live Projection Mode (F)">⛶ LIVE MODE [F]</button>
       </div>
     </header>
 
@@ -515,7 +326,6 @@
     <main id="oledContainer">
       <canvas id="visCanvas"></canvas>
 
-      <!-- Top-Left OLED Telemetry -->
       <div class="oled-hud-tl">
         <span id="hudSceneCode" class="hud-code">05</span>
         <span id="hudBankName" class="hud-bank">LIQUID ART</span>
@@ -525,17 +335,18 @@
         <span id="hudPaletteName" class="hud-pal">// NATIVE · S01</span>
       </div>
 
-      <!-- Top-Right OLED Telemetry -->
       <div class="oled-hud-tr">
-        <span id="hudInputBadge" class="hud-badge">DUST &amp; DREAMS · 126</span>
+        <span id="hudInputBadge" class="hud-badge">DUST &amp; DREAMS · 128</span>
         <span id="hudAutoBadge" class="hud-auto">AUTO-SW</span>
+        <span style="display:inline-flex;align-items:center;gap:4px;">
+          <span id="hudKickLed" class="led"></span>BASS
+          <div class="hud-meter"><div id="hudBassBar"></div></div>
+        </span>
         <div class="hud-meter"><div id="hudEnergyBar"></div></div>
       </div>
 
-      <!-- OLED Toast -->
       <div id="oledToast">READY</div>
 
-      <!-- Fullscreen Live Mode Hover Controls -->
       <div id="liveHoverHud">
         <button id="btnLivePalette" class="live-pill">🎨 PALETTE [C]</button>
         <button id="btnLivePulse" class="live-pill">💧 PULSE [R]</button>
@@ -544,7 +355,6 @@
         <button id="btnExitLive" class="live-pill">EXIT [F / ESC]</button>
       </div>
 
-      <!-- Initial Engage Overlay -->
       <div id="startOverlay">
         <div class="start-dots">
           <span style="background:var(--enc-blue);"></span>
@@ -552,9 +362,9 @@
           <span style="background:var(--enc-gray);"></span>
           <span style="background:var(--enc-orange);"></span>
         </div>
-        <h1 class="start-title">FIELD-VIS 05 // GENERATIVE LIVE VISUALIZER</h1>
+        <h1 class="start-title">FIELD-VIS 05 // TURBO D&amp;B EDITION</h1>
         <p class="start-desc">
-          TOUCHDESIGNER PARTICLES · WEBGL GLSL ABSTRACT LIQUID · AUTHENTIC OP-1 OLED.<br />
+          FAST DRUM &amp; BASS ENGINE · 1,200 CURL-NOISE PARTICLES · WEBGL ABSTRACT LIQUID · OP-1 OLED.<br />
           DARK/LIGHT HARDWARE DECK + 8 CINEMA &amp; GAME COLOR PALETTES.
         </p>
         <button id="btnStartEngine" class="te-btn te-btn-orange" style="padding:10px 20px;font-size:11px;">
@@ -563,13 +373,13 @@
       </div>
     </main>
 
-    <!-- COLOR STYLE / PALETTE ENGINE BAR -->
+    <!-- COLOR STYLE / PALETTE BAR -->
     <section id="paletteBar" class="te-module">
       <span class="mod-label" style="white-space:nowrap;">COLOR STYLE [C]</span>
       <div id="palettePills"></div>
     </section>
 
-    <!-- BOTTOM HARDWARE CONTROL DECK -->
+    <!-- BOTTOM CONTROL DECK -->
     <section id="controlDeck">
 
       <!-- MODULE 1: 4 OP-1 FIELD ROTARY ENCODERS -->
@@ -578,9 +388,8 @@
           <span class="mod-label">01 // FX ENCODERS (DRAG / WHEEL / DBL-CLICK)</span>
           <span class="mod-label" style="opacity:0.65;">DSP + VISUAL</span>
         </div>
-
         <div class="knobs-grid">
-          <div class="knob-wrap" data-knob="blue" title="Filter Cutoff / Flow Scale / Frequency (Double-click to reset)">
+          <div class="knob-wrap" data-knob="blue" title="Filter Cutoff / Density / Scale (Double-click to reset)">
             <div class="knob-dial">
               <svg class="knob-svg" viewBox="0 0 64 64">
                 <circle cx="32" cy="32" r="27" fill="none" stroke="var(--te-knob-track)" stroke-width="3" stroke-dasharray="127 45" stroke-dashoffset="-22"/>
@@ -590,12 +399,12 @@
             </div>
             <div class="knob-meta">
               <div class="knob-name">CUTOFF</div>
-              <div class="knob-sub">SCALE/FRQ</div>
+              <div class="knob-sub">DENS/SCL</div>
               <div id="val-blue" class="knob-val" style="color:#4EA4FF;">64%</div>
             </div>
           </div>
 
-          <div class="knob-wrap" data-knob="ochre" title="Resonance / Turbulence / Dynamics (Double-click to reset)">
+          <div class="knob-wrap" data-knob="ochre" title="Resonance / Dynamics / Turbulence (Double-click to reset)">
             <div class="knob-dial">
               <svg class="knob-svg" viewBox="0 0 64 64">
                 <circle cx="32" cy="32" r="27" fill="none" stroke="var(--te-knob-track)" stroke-width="3" stroke-dasharray="127 45" stroke-dashoffset="-22"/>
@@ -610,7 +419,7 @@
             </div>
           </div>
 
-          <div class="knob-wrap" data-knob="gray" title="Space / Viscosity / Delay Feedback (Double-click to reset)">
+          <div class="knob-wrap" data-knob="gray" title="Space / Flow Speed / Delay (Double-click to reset)">
             <div class="knob-dial">
               <svg class="knob-svg" viewBox="0 0 64 64">
                 <circle cx="32" cy="32" r="27" fill="none" stroke="var(--te-knob-track)" stroke-width="3" stroke-dasharray="127 45" stroke-dashoffset="-22"/>
@@ -620,8 +429,8 @@
             </div>
             <div class="knob-meta">
               <div class="knob-name">SPACE</div>
-              <div class="knob-sub">VISC/DLY</div>
-              <div id="val-gray" class="knob-val" style="color:#8E949E;">48%</div>
+              <div class="knob-sub">FLOW/DLY</div>
+              <div id="val-gray" class="knob-val" style="color:#8E949E;">52%</div>
             </div>
           </div>
 
@@ -636,7 +445,7 @@
             <div class="knob-meta">
               <div class="knob-name">DRIVE</div>
               <div class="knob-sub">MOSH/COL</div>
-              <div id="val-orange" class="knob-val" style="color:#F25C2A;">28%</div>
+              <div id="val-orange" class="knob-val" style="color:#F25C2A;">32%</div>
             </div>
           </div>
         </div>
@@ -651,17 +460,11 @@
             <button data-bank="2" class="bank-btn">OP-1 ORIGINAL</button>
           </div>
           <div style="display:flex;align-items:center;gap:6px;">
-            <button id="btnAutoSwitch" class="te-btn" style="padding:4px 8px;font-size:9px;">
-              <span id="ledAutoSwitch" class="led"></span>AUTO-SW
-            </button>
-            <button id="btnMutate" class="te-btn" style="padding:4px 8px;font-size:9px;">
-              MUTATE [M]
-            </button>
+            <button id="btnAutoSwitch" class="te-btn" style="padding:4px 8px;font-size:9px;"><span id="ledAutoSwitch" class="led"></span>AUTO-SW</button>
+            <button id="btnMutate" class="te-btn" style="padding:4px 8px;font-size:9px;">MUTATE [M]</button>
           </div>
         </div>
-
         <div id="sceneGrid"></div>
-
         <div class="mod-head" style="opacity:0.7;">
           <span class="mod-label">KEYS: 1-9, 0, -, = // SPACE: NEXT SCENE</span>
           <span class="mod-label">12 GENERATIVE SCENES</span>
@@ -671,9 +474,7 @@
       <!-- MODULE 3: TRANSITION ENGINE & AUDIO DECK -->
       <div class="col-fx te-module mod-pad">
         <div style="display:flex;flex-direction:column;gap:6px;">
-          <div class="mod-head">
-            <span class="mod-label">03 // TRANSITION FX</span>
-          </div>
+          <div class="mod-head"><span class="mod-label">03 // TRANSITION FX</span></div>
           <div class="trans-grid">
             <button data-trans="mosh" class="trans-btn te-btn is-active">MOSH</button>
             <button data-trans="liquid" class="trans-btn te-btn">LIQUID</button>
@@ -683,31 +484,19 @@
             <button data-trans="dither" class="trans-btn te-btn">DITHER</button>
             <button data-trans="auto" class="trans-btn te-btn" style="grid-column:span 2;">AUTO CYCLE</button>
           </div>
-
           <div class="trigger-row">
-            <button id="btnMoshTrigger" class="te-btn te-btn-orange" title="Momentary Pixel Mosh Burst (G)">
-              ⚡ MOSH [G]
-            </button>
-            <button id="btnPulseTrigger" class="te-btn te-btn-blue" title="Spawn Shockwave / Ink Bloom / Punch (R)">
-              💧 PULSE [R]
-            </button>
+            <button id="btnMoshTrigger" class="te-btn te-btn-orange" title="Momentary Pixel Mosh Burst (G)">⚡ MOSH [G]</button>
+            <button id="btnPulseTrigger" class="te-btn te-btn-blue" title="Spawn Shockwave / Ink Bloom / Punch (R)">💧 PULSE [R]</button>
           </div>
         </div>
 
         <hr class="deck-divider" />
 
-        <!-- Source A: Demo Synth -->
         <div id="panelSynth" class="source-panel">
-          <button id="btnSynthPlay" class="te-btn">
-            <span id="ledSynthPlay" class="led"></span>
-            <span id="lblSynthPlay">PLAY</span>
-          </button>
-          <button id="btnSynthPattern" class="te-btn" style="flex:1;">
-            DUST &amp; DREAMS · 126
-          </button>
+          <button id="btnSynthPlay" class="te-btn"><span id="ledSynthPlay" class="led"></span><span id="lblSynthPlay">PLAY</span></button>
+          <button id="btnSynthPattern" class="te-btn" style="flex:1;">DUST &amp; DREAMS · 128</button>
         </div>
 
-        <!-- Source B: Mic / Line -->
         <div id="panelMic" class="source-panel col hidden">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
             <button id="btnMicConnect" class="te-btn">CONNECT MIC</button>
@@ -715,18 +504,16 @@
           </div>
           <div style="display:flex;align-items:center;gap:8px;">
             <span class="mono" style="font-size:9px;color:var(--te-muted);">GAIN</span>
-            <input id="micGainSlider" type="range" min="0.4" max="3.0" step="0.05" value="1.35" class="te-slider" />
+            <input id="micGainSlider" type="range" min="0.5" max="4.0" step="0.05" value="1.8" class="te-slider" />
           </div>
         </div>
 
-        <!-- Source C: Audio File -->
         <div id="panelFile" class="source-panel col hidden">
           <div style="display:flex;align-items:center;gap:6px;">
             <button id="btnFilePlay" class="te-btn" style="padding:5px 9px;">▶</button>
             <span id="fileName" class="file-name">DROP OR LOAD AUDIO</span>
             <label class="te-btn" style="padding:5px 8px;">
-              LOAD
-              <input id="fileInput" type="file" accept="audio/*" style="display:none;" />
+              LOAD<input id="fileInput" type="file" accept="audio/*" style="display:none;" />
             </label>
           </div>
           <input id="fileScrub" type="range" min="0" max="100" value="0" step="0.1" class="te-slider" />
@@ -738,46 +525,83 @@
 
   <script>
     /**
-     * FIELD-VIS 05 — OP-1 × TouchDesigner × Abstract Liquid (Stable 60fps Build)
-     * Anti-Freeze Architecture:
-     *  - Sandboxed localStorage wrapped in try/catch
-     *  - Main 2D canvas capped at 1120x630 & DPR <= 1.5
-     *  - Dedicated offscreen WebGL liquid shader capped at 480x270 + 2D fallback
-     *  - Zero full-canvas getImageData/putImageData calls (tiny 160x90 buffer for sort/dither)
-     *  - Debounced window resize & try/catch guarded RAF loop
+     * FIELD-VIS 05 // TURBO D&B EDITION (STABILITY FIX)
+     * Anti-Freeze Guarantees:
+     *  - Main 2D canvas capped at max 960x540 (DPR = 1)
+     *  - WebGL offscreen liquid shader capped at 320x180, 1 lightweight 3-octave shader + 2D fallback
+     *  - ZERO getImageData() / putImageData() calls anywhere
+     *  - Particle pool capped at 1,200 flat Float32Arrays, zero shadowBlur in loops
+     *  - Clamped dt, debounced resize, try/catch around storage, audio, WebGL, MIDI & RAF
      */
 
     // =========================================================================
-    // 1. CONSTANTS, PALETTES, KNOBS & MATH HELPERS
+    // 1. CONSTANTS, MATH UTILS, PALETTES & SCENE REGISTRY
     // =========================================================================
-    const BANKS = ['PARTICLES', 'LIQUID ART', 'OP-1 ORIGINAL'];
+    const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+    const lerp  = (a, b, t) => a + (b - a) * t;
 
-    const SCENES = [
-      { id: 0,  bank: 0, code: '01', key: '1', name: 'RING FLOW' },
-      { id: 1,  bank: 0, code: '02', key: '2', name: 'ECLIPSE TUNNEL' },
-      { id: 2,  bank: 0, code: '03', key: '3', name: 'SWARM NEBULA' },
-      { id: 3,  bank: 0, code: '04', key: '4', name: 'KINETIC SILK' },
-      { id: 4,  bank: 1, code: '05', key: '5', name: 'INK MARBLE' },
-      { id: 5,  bank: 1, code: '06', key: '6', name: 'PAINT BLOOM' },
-      { id: 6,  bank: 1, code: '07', key: '7', name: 'CHROMA OIL' },
-      { id: 7,  bank: 1, code: '08', key: '8', name: 'LIQUID FRACTAL' },
-      { id: 8,  bank: 2, code: '09', key: '9', name: 'CWO' },
-      { id: 9,  bank: 2, code: '10', key: '0', name: 'NITRO' },
-      { id: 10, bank: 2, code: '11', key: '-', name: 'PHONE' },
-      { id: 11, bank: 2, code: '12', key: '=', name: 'PUNCH' }
-    ];
+    function hexToRgb01(hex) {
+      const h = hex.replace('#', '');
+      return [
+        parseInt(h.slice(0, 2), 16) / 255,
+        parseInt(h.slice(2, 4), 16) / 255,
+        parseInt(h.slice(4, 6), 16) / 255
+      ];
+    }
+
+    function hexToRgba(hex, a) {
+      const h = hex.replace('#', '');
+      const r = parseInt(h.slice(0, 2), 16);
+      const g = parseInt(h.slice(2, 4), 16);
+      const b = parseInt(h.slice(4, 6), 16);
+      return `rgba(${r},${g},${b},${a})`;
+    }
+
+    // Fast lightweight 2D curl-like flow field (zero allocations)
+    function curlField(x, y, t, out) {
+      const a = Math.sin(x * 1.3 + t) * Math.cos(y * 1.1 - t * 0.8);
+      const b = Math.cos(x * 1.1 - t * 0.7) * Math.sin(y * 1.4 + t * 0.9);
+      out[0] = a - b * 0.65;
+      out[1] = b + a * 0.65;
+    }
 
     const OP1 = { blue: '#4EA4FF', mint: '#42F5BC', white: '#EDF4FF', coral: '#FF6B7B' };
 
     const PALETTES = [
       { id: 'native',     name: 'NATIVE',     isNative: true,  bg: '#000000', c1: '#4EA4FF', c2: '#42F5BC', c3: '#EDF4FF', c4: '#FF6B7B' },
-      { id: 'monochrome', name: 'MONOCHROME', isNative: false, bg: '#050506', c1: '#FFFFFF', c2: '#B8B8BE', c3: '#E4E4E8', c4: '#787882' },
-      { id: 'cyberpunk',  name: 'CYBERPUNK',  isNative: false, bg: '#090412', c1: '#00F0FF', c2: '#FCEE0A', c3: '#7B2CBF', c4: '#FF0055' },
-      { id: 'gtavice',    name: 'GTA VICE',   isNative: false, bg: '#160826', c1: '#00E5D4', c2: '#FF3B9A', c3: '#FFE066', c4: '#FF8A2B' },
-      { id: 'midwest',    name: 'MIDWEST',    isNative: false, bg: '#14100D', c1: '#5B8296', c2: '#D97736', c3: '#EBD9BC', c4: '#B84A39' },
-      { id: 'br2049',     name: '2049',       isNative: false, bg: '#0D1114', c1: '#28B8C8', c2: '#FF6B1A', c3: '#DCE6EA', c4: '#E8B86D' },
-      { id: 'matrix',     name: 'MATRIX',     isNative: false, bg: '#020A04', c1: '#00FF41', c2: '#00C853', c3: '#C8FFD4', c4: '#008F11' },
-      { id: 'budapest',   name: 'BUDAPEST',   isNative: false, bg: '#1E141C', c1: '#6CC0CF', c2: '#E88AA0', c3: '#F7EAD6', c4: '#E6BC4E' }
+      { id: 'monochrome', name: 'MONOCHROME', isNative: false, bg: '#050506', c1: '#FFFFFF', c2: '#C8C8CE', c3: '#F4F4F6', c4: '#787882' },
+      { id: 'cyberpunk',  name: 'CYBERPUNK',  isNative: false, bg: '#070412', c1: '#00F0FF', c2: '#FF007F', c3: '#FCEE09', c4: '#9D4EDD' },
+      { id: 'gtavice',    name: 'GTA VICE',   isNative: false, bg: '#0E0618', c1: '#FF6EC7', c2: '#00E5FF', c3: '#FFB347', c4: '#9B5DE5' },
+      { id: 'midwest',    name: 'MIDWEST',    isNative: false, bg: '#120C08', c1: '#D97736', c2: '#6B8F71', c3: '#F2D7A0', c4: '#B84A39' },
+      { id: '2049',       name: '2049',       isNative: false, bg: '#0D0705', c1: '#FF6A1A', c2: '#2EC4B6', c3: '#FFD166', c4: '#D9381E' },
+      { id: 'matrix',     name: 'MATRIX',     isNative: false, bg: '#020804', c1: '#00FF41', c2: '#008F11', c3: '#C8FFD4', c4: '#39FF14' },
+      { id: 'budapest',   name: 'BUDAPEST',   isNative: false, bg: '#160B12', c1: '#F4A6B8', c2: '#7EC8C8', c3: '#F9E4B7', c4: '#C95D63' }
+    ].map(p => ({
+      ...p,
+      arr: [p.c1, p.c2, p.c3, p.c4],
+      rgb: {
+        bg: hexToRgb01(p.bg),
+        c1: hexToRgb01(p.c1),
+        c2: hexToRgb01(p.c2),
+        c3: hexToRgb01(p.c3),
+        c4: hexToRgb01(p.c4)
+      }
+    }));
+
+    const BANKS = ['PARTICLES', 'LIQUID ART', 'OP-1 ORIGINAL'];
+    const SCENES = [
+      { id: 0,  code: '01', bank: 0, name: 'RING FLOW',      key: '1' },
+      { id: 1,  code: '02', bank: 0, name: 'ECLIPSE TUNNEL', key: '2' },
+      { id: 2,  code: '03', bank: 0, name: 'SWARM NEBULA',   key: '3' },
+      { id: 3,  code: '04', bank: 0, name: 'KINETIC SILK',   key: '4' },
+      { id: 4,  code: '05', bank: 1, name: 'INK MARBLE',     key: '5' },
+      { id: 5,  code: '06', bank: 1, name: 'PAINT BLOOM',    key: '6' },
+      { id: 6,  code: '07', bank: 1, name: 'CHROMA OIL',     key: '7' },
+      { id: 7,  code: '08', bank: 1, name: 'LIQUID FRACTAL', key: '8' },
+      { id: 8,  code: '09', bank: 2, name: 'CWO (COW)',      key: '9' },
+      { id: 9,  code: '10', bank: 2, name: 'NITRO',          key: '0' },
+      { id: 10, code: '11', bank: 2, name: 'PHONE',          key: '-' },
+      { id: 11, code: '12', bank: 2, name: 'PUNCH',          key: '=' }
     ];
 
     const TRANS_LABELS = {
@@ -790,39 +614,14 @@
       auto: 'AUTO CYCLE'
     };
 
-    const DEFAULT_KNOBS = { blue: 0.64, ochre: 0.42, gray: 0.48, orange: 0.28 };
-    const KNOBS = { ...DEFAULT_KNOBS };
+    const KNOBS = { blue: 0.64, ochre: 0.42, gray: 0.52, orange: 0.32 };
+    const KNOB_DEFAULTS = { blue: 0.64, ochre: 0.42, gray: 0.52, orange: 0.32 };
 
-    function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
-    function lerp(a, b, t) { return a + (b - a) * t; }
-
-    function hexToRgb01(hex) {
-      const n = parseInt(hex.slice(1), 16);
-      return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
-    }
-
-    function hexToRgba(hex, a) {
-      const n = parseInt(hex.slice(1), 16);
-      return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${a})`;
-    }
-
-    PALETTES.forEach(p => {
-      p.rgb = {
-        bg: hexToRgb01(p.bg),
-        c1: hexToRgb01(p.c1),
-        c2: hexToRgb01(p.c2),
-        c3: hexToRgb01(p.c3),
-        c4: hexToRgb01(p.c4)
-      };
-      p.arr = [p.c1, p.c2, p.c3, p.c4];
-    });
-
-    // Fast smooth 2D trigonometric curl noise for particle advection
-    function curlNoise2D(x, y, t) {
-      const s1 = Math.sin(x * 1.3 + t) * Math.cos(y * 1.1 - t * 0.7);
-      const s2 = Math.cos(x * 0.9 - t * 0.6) * Math.sin(y * 1.4 + t * 0.8);
-      return [s2 - Math.sin(y * 0.7 + t), -s1 + Math.cos(x * 0.7 - t)];
-    }
+    // Safe localStorage wrapper
+    const safeStorage = {
+      get(k, fallback) { try { return localStorage.getItem(k) || fallback; } catch (e) { return fallback; } },
+      set(k, v)        { try { localStorage.setItem(k, v); } catch (e) {} }
+    };
 
     let toastTimer = null;
     function showToast(msg) {
@@ -830,12 +629,12 @@
       if (!el) return;
       el.textContent = msg;
       el.style.opacity = '1';
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { el.style.opacity = '0'; }, 1400);
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.style.opacity = '0'; }, 1500);
     }
 
     // =========================================================================
-    // 2. WEB AUDIO ENGINE + 3-PATTERN GROOVEBOX + REAL-TIME FFT ANALYSIS
+    // 2. FAST DRUM & BASS WEB AUDIO ENGINE
     // =========================================================================
     class AudioEngine {
       constructor() {
@@ -848,24 +647,36 @@
         this.delay = null;
         this.delayFeedback = null;
         this.sourceType = 'synth';
-        this.inputGain = 1.35;
+        this.inputGain = 1.8;
 
         this.synthPlaying = false;
         this.stepTimer = null;
         this.step = 0;
         this.patternIdx = 0;
         this.patterns = [
-          { name: 'DUST & DREAMS · 126', bpm: 126, scale: [55, 65.41, 73.42, 82.41, 98, 110, 130.81, 146.83] },
-          { name: 'FIELD GROOVE · 118',  bpm: 118, scale: [61.74, 73.42, 82.41, 92.5, 110, 123.47, 146.83, 164.81] },
-          { name: 'AMBIENT DRIFT · 96',  bpm: 96,  scale: [49, 58.27, 65.41, 73.42, 87.31, 98, 116.54, 130.81] }
+          { name: 'DUST & DREAMS · 128', bpm: 128, scale: [55, 65.41, 73.42, 82.41, 98, 110, 130.81, 146.83] },
+          { name: 'FIELD GROOVE · 124',  bpm: 124, scale: [61.74, 73.42, 82.41, 92.5, 110, 123.47, 146.83, 164.81] },
+          { name: 'BASS PULSE · 136',    bpm: 136, scale: [49, 55, 65.41, 73.42, 87.31, 98, 116.54, 130.81] }
         ];
 
         this.micStream = null;
+        this.micGainNode = null;
         this.fileNode = null;
-        this.lastBeatTime = 0;
-        this.prevBass = 0;
+        this.noiseBuffer = null;
+
+        this.histLen = 18;
+        this.bassHist = new Float32Array(this.histLen);
+        this.snareHist = new Float32Array(this.histLen);
+        this.histIdx = 0;
+        this.lastKickTime = 0;
+        this.lastSnareTime = 0;
         this.beatCount = 0;
-        this.features = { bass: 0.12, sub: 0.1, mid: 0.12, high: 0.08, energy: 0.12, sustain: 0.1, isBeat: false };
+
+        this.features = {
+          subBass: 0.14, bass: 0.16, mid: 0.14, high: 0.10,
+          energy: 0.16, sustain: 0.14,
+          kickEnv: 0, snareEnv: 0, isBeat: false, isSnare: false
+        };
       }
 
       ensureContext() {
@@ -875,22 +686,27 @@
             if (!AC) return false;
             this.ctx = new AC();
             this.analyser = this.ctx.createAnalyser();
-            this.analyser.fftSize = 512;
-            this.analyser.smoothingTimeConstant = 0.8;
+            this.analyser.fftSize = 1024;
+            this.analyser.smoothingTimeConstant = 0.35;
             this.freqData = new Uint8Array(this.analyser.frequencyBinCount);
             this.timeData = new Uint8Array(this.analyser.frequencyBinCount);
 
+            const sr = this.ctx.sampleRate;
+            this.noiseBuffer = this.ctx.createBuffer(1, Math.floor(sr * 0.22), sr);
+            const data = this.noiseBuffer.getChannelData(0);
+            for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+
             this.filter = this.ctx.createBiquadFilter();
             this.filter.type = 'lowpass';
-            this.filter.frequency.value = 3200;
+            this.filter.frequency.value = 3600;
 
             this.delay = this.ctx.createDelay(1.0);
-            this.delay.delayTime.value = 0.24;
+            this.delay.delayTime.value = 0.22;
             this.delayFeedback = this.ctx.createGain();
-            this.delayFeedback.gain.value = 0.32;
+            this.delayFeedback.gain.value = 0.28;
 
             this.masterGain = this.ctx.createGain();
-            this.masterGain.gain.value = 0.72;
+            this.masterGain.gain.value = 0.78;
 
             this.filter.connect(this.masterGain);
             this.filter.connect(this.delay);
@@ -902,10 +718,9 @@
             this.analyser.connect(this.ctx.destination);
             this.applyKnobs();
           }
-          if (this.ctx.state === 'suspended') {
-            this.ctx.resume().catch(() => {});
-          }
-          document.getElementById('ledAudio').classList.add('on-mint');
+          if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+          const led = document.getElementById('ledAudio');
+          if (led) led.classList.add('on-mint');
           return true;
         } catch (e) {
           return false;
@@ -916,10 +731,9 @@
         if (!this.ctx || !this.filter) return;
         try {
           const now = this.ctx.currentTime;
-          const cutoff = 180 * Math.pow(65, KNOBS.blue);
-          this.filter.frequency.setTargetAtTime(cutoff, now, 0.03);
+          this.filter.frequency.setTargetAtTime(180 * Math.pow(65, KNOBS.blue), now, 0.03);
           this.filter.Q.setTargetAtTime(0.8 + KNOBS.ochre * 11, now, 0.03);
-          this.delayFeedback.gain.setTargetAtTime(KNOBS.gray * 0.62, now, 0.04);
+          this.delayFeedback.gain.setTargetAtTime(KNOBS.gray * 0.56, now, 0.04);
         } catch (e) {}
       }
 
@@ -932,7 +746,6 @@
         const pat = this.patterns[this.patternIdx];
         document.getElementById('btnSynthPattern').textContent = pat.name;
         document.getElementById('hudInputBadge').textContent = pat.name;
-
         const stepMs = (60 / pat.bpm / 4) * 1000;
         this.stepTimer = setInterval(() => this._triggerStep(pat), stepMs);
       }
@@ -961,48 +774,64 @@
           const now = this.ctx.currentTime;
           const s = this.step % 16;
 
-          // Kick on 0, 4, 8, 12
-          if (s % 4 === 0 || (this.patternIdx === 1 && s === 14)) {
+          const isKickStep = (s % 4 === 0) || (this.patternIdx === 1 && s === 14) || (this.patternIdx === 2 && (s === 6 || s === 10));
+          if (isKickStep) {
             const osc = this.ctx.createOscillator();
             const g = this.ctx.createGain();
             osc.type = 'sine';
-            osc.frequency.setValueAtTime(145, now);
-            osc.frequency.exponentialRampToValueAtTime(38, now + 0.13);
-            g.gain.setValueAtTime(0.65 + KNOBS.orange * 0.25, now);
+            osc.frequency.setValueAtTime(165, now);
+            osc.frequency.exponentialRampToValueAtTime(36, now + 0.11);
+            g.gain.setValueAtTime(0.92 + KNOBS.orange * 0.2, now);
             g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
-            osc.connect(g);
-            g.connect(this.masterGain);
-            osc.start(now);
-            osc.stop(now + 0.24);
+            osc.connect(g); g.connect(this.masterGain);
+            osc.start(now); osc.stop(now + 0.23);
           }
 
-          // Hi-hat on offbeats
-          if (s % 2 === 1) {
-            const osc = this.ctx.createOscillator();
-            const g = this.ctx.createGain();
-            osc.type = 'square';
-            osc.frequency.setValueAtTime(6200 + (s * 170), now);
-            g.gain.setValueAtTime(0.04, now);
-            g.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
-            osc.connect(g);
-            g.connect(this.filter);
-            osc.start(now);
-            osc.stop(now + 0.05);
+          if (s === 4 || s === 12) {
+            if (this.noiseBuffer) {
+              const ns = this.ctx.createBufferSource();
+              ns.buffer = this.noiseBuffer;
+              const hp = this.ctx.createBiquadFilter();
+              hp.type = 'highpass'; hp.frequency.value = 1200;
+              const ng = this.ctx.createGain();
+              ng.gain.setValueAtTime(0.45, now);
+              ng.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+              ns.connect(hp); hp.connect(ng); ng.connect(this.masterGain);
+              ns.start(now); ns.stop(now + 0.15);
+            }
+            const body = this.ctx.createOscillator();
+            const bg = this.ctx.createGain();
+            body.type = 'triangle';
+            body.frequency.setValueAtTime(220, now);
+            body.frequency.exponentialRampToValueAtTime(110, now + 0.08);
+            bg.gain.setValueAtTime(0.32, now);
+            bg.gain.exponentialRampToValueAtTime(0.001, now + 0.10);
+            body.connect(bg); bg.connect(this.masterGain);
+            body.start(now); body.stop(now + 0.11);
           }
 
-          // Melodic OP-1 synth arp
+          if (s % 2 === 1 && this.noiseBuffer) {
+            const ns = this.ctx.createBufferSource();
+            ns.buffer = this.noiseBuffer;
+            const hp = this.ctx.createBiquadFilter();
+            hp.type = 'highpass'; hp.frequency.value = 6500;
+            const hg = this.ctx.createGain();
+            hg.gain.setValueAtTime(0.12, now);
+            hg.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+            ns.connect(hp); hp.connect(hg); hg.connect(this.masterGain);
+            ns.start(now); ns.stop(now + 0.05);
+          }
+
           if (s % 2 === 0 || s === 7 || s === 15) {
-            const note = pat.scale[(s + this.patternIdx * 2) % pat.scale.length] * (s % 8 === 0 ? 1 : 2);
+            const note = pat.scale[(s + this.patternIdx * 2) % pat.scale.length] * (s % 4 === 0 ? 1 : 2);
             const osc = this.ctx.createOscillator();
             const g = this.ctx.createGain();
-            osc.type = KNOBS.orange > 0.5 ? 'sawtooth' : 'triangle';
+            osc.type = (s % 4 === 0 || KNOBS.orange > 0.45) ? 'sawtooth' : 'triangle';
             osc.frequency.setValueAtTime(note, now);
-            g.gain.setValueAtTime(0.18, now);
-            g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-            osc.connect(g);
-            g.connect(this.filter);
-            osc.start(now);
-            osc.stop(now + 0.3);
+            g.gain.setValueAtTime(s % 4 === 0 ? 0.28 : 0.16, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            osc.connect(g); g.connect(this.filter);
+            osc.start(now); osc.stop(now + 0.25);
           }
           this.step++;
         } catch (e) {}
@@ -1011,21 +840,21 @@
       async connectMic() {
         if (!this.ensureContext()) return;
         try {
-          if (this.micStream) {
-            this.micStream.getTracks().forEach(t => t.stop());
-          }
-          this.micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          if (this.micStream) this.micStream.getTracks().forEach(t => t.stop());
+          this.micStream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+          });
           const src = this.ctx.createMediaStreamSource(this.micStream);
-          const gain = this.ctx.createGain();
-          gain.gain.value = this.inputGain;
-          src.connect(gain);
-          gain.connect(this.analyser);
+          this.micGainNode = this.ctx.createGain();
+          this.micGainNode.gain.value = this.inputGain;
+          src.connect(this.micGainNode);
+          this.micGainNode.connect(this.analyser);
           document.getElementById('micStatus').textContent = 'LIVE INPUT';
           document.getElementById('hudInputBadge').textContent = 'MIC / LINE IN';
           showToast('MIC / LINE CONNECTED');
         } catch (e) {
-          document.getElementById('micStatus').textContent = 'DENIED';
-          showToast('MIC ACCESS DENIED');
+          document.getElementById('micStatus').textContent = 'BLOCKED';
+          showToast('MIC BLOCKED — HOST ON HTTPS / GITHUB PAGES');
         }
       }
 
@@ -1042,79 +871,100 @@
 
       update(autoSwitch, onAutoSwitch) {
         const now = performance.now();
+        const f = this.features;
+        f.isBeat = false;
+        f.isSnare = false;
+
         if (this.analyser && this.freqData && this.ctx && this.ctx.state === 'running') {
           this.analyser.getByteFrequencyData(this.freqData);
           this.analyser.getByteTimeDomainData(this.timeData);
 
-          let sub = 0, bass = 0, mid = 0, high = 0;
           const n = this.freqData.length;
-          for (let i = 0; i < 6; i++) sub += this.freqData[i];
-          for (let i = 0; i < 18; i++) bass += this.freqData[i];
-          for (let i = 18; i < 90; i++) mid += this.freqData[i];
-          for (let i = 90; i < n; i++) high += this.freqData[i];
+          let subSum = 0, bassSum = 0, midSum = 0, highSum = 0;
+          for (let i = 0; i < 4; i++) subSum += this.freqData[i];
+          for (let i = 1; i < 8; i++) bassSum += this.freqData[i];
+          for (let i = 8; i < 48; i++) midSum += this.freqData[i];
+          const hiEnd = Math.min(240, n);
+          for (let i = 48; i < hiEnd; i++) highSum += this.freqData[i];
 
-          const g = this.sourceType === 'mic' ? this.inputGain : 1.0;
-          sub  = clamp((sub / (6 * 255)) * g, 0, 1);
-          bass = clamp((bass / (18 * 255)) * g, 0, 1);
-          mid  = clamp((mid / (72 * 255)) * g, 0, 1);
-          high = clamp((high / ((n - 90) * 255)) * g, 0, 1);
+          const sens = this.inputGain * (0.85 + KNOBS.ochre * 0.55);
+          const rawSub  = clamp((subSum / (4 * 255)) * sens, 0, 1);
+          const rawBass = clamp((bassSum / (7 * 255)) * sens, 0, 1);
+          const rawMid  = clamp((midSum / (40 * 255)) * sens, 0, 1);
+          const rawHigh = clamp((highSum / ((hiEnd - 48) * 255)) * sens, 0, 1);
 
-          const isBeat = (bass > 0.42 && (bass - this.prevBass) > 0.08 && (now - this.lastBeatTime) > 260);
-          if (isBeat) {
-            this.lastBeatTime = now;
+          let avgBass = 0, avgSnare = 0;
+          for (let i = 0; i < this.histLen; i++) {
+            avgBass += this.bassHist[i];
+            avgSnare += this.snareHist[i];
+          }
+          avgBass /= this.histLen;
+          avgSnare /= this.histLen;
+
+          const kickMetric = rawSub * 0.6 + rawBass * 0.4;
+          const snareMetric = rawMid * 0.55 + rawHigh * 0.45;
+          this.bassHist[this.histIdx] = kickMetric;
+          this.snareHist[this.histIdx] = snareMetric;
+          this.histIdx = (this.histIdx + 1) % this.histLen;
+
+          if (kickMetric > 0.22 && kickMetric > avgBass * 1.18 && (now - this.lastKickTime) > 145) {
+            this.lastKickTime = now;
+            f.kickEnv = 1.0;
+            f.isBeat = true;
             this.beatCount++;
             if (autoSwitch && this.beatCount % 16 === 0 && onAutoSwitch) {
               onAutoSwitch('AUTO-SW // PHRASE');
             }
+          } else {
+            f.kickEnv *= 0.80;
           }
-          this.prevBass = bass;
 
-          const energy = clamp(bass * 0.45 + mid * 0.35 + high * 0.2, 0, 1);
-          this.features.sub = lerp(this.features.sub, sub, 0.35);
-          this.features.bass = lerp(this.features.bass, bass, 0.4);
-          this.features.mid = lerp(this.features.mid, mid, 0.35);
-          this.features.high = lerp(this.features.high, high, 0.35);
-          this.features.energy = lerp(this.features.energy, energy, 0.3);
-          this.features.sustain = lerp(this.features.sustain, energy, 0.05);
-          this.features.isBeat = isBeat;
+          if (snareMetric > 0.18 && snareMetric > avgSnare * 1.22 && (now - this.lastSnareTime) > 130) {
+            this.lastSnareTime = now;
+            f.snareEnv = 1.0;
+            f.isSnare = true;
+          } else {
+            f.snareEnv *= 0.78;
+          }
+
+          f.subBass = rawSub > f.subBass ? lerp(f.subBass, rawSub, 0.78) : f.subBass * 0.84;
+          f.bass    = rawBass > f.bass   ? lerp(f.bass, rawBass, 0.78)   : f.bass * 0.84;
+          f.mid     = rawMid > f.mid     ? lerp(f.mid, rawMid, 0.72)     : f.mid * 0.85;
+          f.high    = rawHigh > f.high   ? lerp(f.high, rawHigh, 0.72)   : f.high * 0.84;
+          const energy = clamp(f.bass * 0.48 + f.mid * 0.32 + f.high * 0.20, 0, 1);
+          f.energy = lerp(f.energy, energy, 0.55);
+          f.sustain = lerp(f.sustain, energy, 0.08);
         } else {
-          // Gentle generative idle animation before audio starts
-          const t = now * 0.001;
-          this.features.bass = 0.14 + Math.sin(t * 2.1) * 0.06;
-          this.features.sub  = 0.12 + Math.sin(t * 1.4) * 0.05;
-          this.features.mid  = 0.16 + Math.cos(t * 1.7) * 0.07;
-          this.features.high = 0.10 + Math.sin(t * 3.1) * 0.04;
-          this.features.energy = 0.15 + Math.sin(t * 1.8) * 0.05;
-          this.features.sustain = 0.15;
-          this.features.isBeat = false;
+          const t = now * 0.0022;
+          f.subBass = 0.16 + Math.sin(t * 2.1) * 0.08;
+          f.bass    = 0.18 + Math.sin(t * 2.1) * 0.09;
+          f.mid     = 0.18 + Math.cos(t * 1.7) * 0.08;
+          f.high    = 0.12 + Math.sin(t * 3.1) * 0.06;
+          f.energy  = 0.18 + Math.sin(t * 1.8) * 0.07;
+          f.sustain = 0.16;
+          f.kickEnv *= 0.82;
+          f.snareEnv *= 0.80;
         }
       }
     }
 
     // =========================================================================
-    // 3. HARDWARE-ACCELERATED WEBGL GLSL ABSTRACT LIQUID ENGINE (CAPPED 480×270)
+    // 3. LIGHTWEIGHT WEBGL GLSL LIQUID ENGINE (CAPPED 320×180, 3-OCTAVE FBM)
     // =========================================================================
     class LiquidShaderEngine {
       constructor() {
         this.canvas = document.createElement('canvas');
-        this.canvas.width = 480;
-        this.canvas.height = 270;
+        this.canvas.width = 320;
+        this.canvas.height = 180;
         this.gl = null;
         this.ready = false;
 
         try {
           this.gl = this.canvas.getContext('webgl', {
-            antialias: false,
-            depth: false,
-            stencil: false,
-            preserveDrawingBuffer: false,
-            powerPreference: 'high-performance'
+            antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false
           });
           if (this.gl) {
-            this.canvas.addEventListener('webglcontextlost', (e) => {
-              e.preventDefault();
-              this.ready = false;
-            });
+            this.canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.ready = false; });
             this._initProgram();
           }
         } catch (e) {
@@ -1128,17 +978,15 @@
           attribute vec2 a_pos;
           void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
         `;
-
-        // Optimized 4-octave FBM shaders (zero triple-FBM stalls, locked 60fps)
         const fsSrc = `
           precision mediump float;
           uniform vec2  u_res;
-          uniform float u_time;
+          uniform float u_flowTime;
           uniform int   u_mode;
           uniform vec4  u_audio;
+          uniform vec4  u_drums;
           uniform vec4  u_knobs;
           uniform vec4  u_ptr;
-          uniform float u_pulse;
           uniform float u_seed;
           uniform float u_usePal;
           uniform vec3  u_bg;
@@ -1147,10 +995,7 @@
           uniform vec3  u_c3;
           uniform vec3  u_c4;
 
-          mat2 rot(float a) {
-            float c = cos(a), s = sin(a);
-            return mat2(c, -s, s, c);
-          }
+          mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
 
           float hash(vec2 p) {
             p = fract(p * vec2(123.34, 456.21));
@@ -1159,8 +1004,7 @@
           }
 
           float noise(vec2 p) {
-            vec2 i = floor(p);
-            vec2 f = fract(p);
+            vec2 i = floor(p), f = fract(p);
             f = f * f * (3.0 - 2.0 * f);
             return mix(
               mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
@@ -1169,11 +1013,11 @@
             );
           }
 
+          // Fast 3-octave FBM (<5ms compile, locked 60fps)
           float fbm(vec2 p) {
-            float v = 0.0;
-            float a = 0.5;
+            float v = 0.0, a = 0.5;
             mat2 m = mat2(0.80, 0.60, -0.60, 0.80);
-            for (int i = 0; i < 4; i++) {
+            for (int i = 0; i < 3; i++) {
               v += a * noise(p);
               p = m * p * 2.02 + vec2(1.7, 9.2);
               a *= 0.5;
@@ -1185,127 +1029,90 @@
             return a + b * cos(6.28318 * (c * t + d));
           }
 
-          vec2 applyVortex(vec2 uv, vec2 aspect) {
-            vec2 mp = (u_ptr.xy - 0.5) * aspect;
-            vec2 d = uv - mp;
-            float dist = length(d) + 0.001;
-            float str = exp(-dist * 3.8) * (0.4 + length(u_ptr.zw) * 0.6);
-            return mp + rot(str * 2.0) * d;
-          }
-
-          vec3 renderInkMarble(vec2 p, float t) {
-            float bass = u_audio.x, mid = u_audio.y, high = u_audio.z;
-            float turb = 1.5 + u_knobs.y * 2.4 + mid * 1.2;
-            float shift = u_knobs.w * 1.2 + u_seed * 0.37;
-
-            vec2 q = vec2(fbm(p + t * 0.15), fbm(p + vec2(5.2, 1.3) - t * 0.12));
-            float f = fbm(p + turb * q + vec2(1.7, 9.2) + t * 0.18 + bass * 0.35 + u_pulse * 0.3);
-
-            vec3 c1 = u_usePal > 0.5 ? u_bg : vec3(0.03, 0.05, 0.11);
-            vec3 c2 = u_usePal > 0.5 ? u_c1 : vec3(0.08, 0.32, 0.86);
-            vec3 c3 = u_usePal > 0.5 ? u_c2 : vec3(0.10, 0.82, 0.85);
-            vec3 c4 = u_usePal > 0.5 ? u_c3 : vec3(0.96, 0.94, 0.90);
-            vec3 c5 = u_usePal > 0.5 ? u_c4 : pal(f * 1.4 + shift, vec3(0.55, 0.35, 0.55), vec3(0.45, 0.38, 0.35), vec3(1.0), vec3(0.05, 0.28, 0.58));
-
-            vec3 col = mix(c1, c2, smoothstep(0.14, 0.48, f));
-            col = mix(col, c3, smoothstep(0.40, 0.72, length(q)));
-            col = mix(col, c4, smoothstep(0.74, 0.92, f * q.x + 0.42));
-            float vein = smoothstep(0.045, 0.0, abs(f - 0.52) - 0.01);
-            col = mix(col, c5, vein * 0.85 + smoothstep(0.55, 0.95, q.y) * 0.3);
-            col += vec3(0.95, 0.98, 1.0) * pow(smoothstep(0.68, 0.98, f), 3.0) * (0.35 + high * 0.7);
-            return col;
-          }
-
-          vec3 renderPaintBloom(vec2 p, float t) {
-            float bass = u_audio.x, high = u_audio.z;
-            float shift = u_knobs.w + u_seed * 0.41;
-            float rad = length(p);
-            float wave = sin(rad * 6.5 - t * 2.1 - u_pulse * 3.8) * (0.07 + bass * 0.14 + u_pulse * 0.14);
-            vec2 dp = p + normalize(p + 0.0001) * wave;
-
-            vec2 w1 = vec2(fbm(dp * 1.5 + t * 0.14), fbm(dp * 1.5 - t * 0.11 + 4.2));
-            float d = fbm(dp * 2.2 + w1 * (2.2 + u_knobs.y * 1.8));
-
-            vec3 ink = u_usePal > 0.5
-              ? mix(mix(u_c1, u_c2, smoothstep(0.15, 0.55, d)), mix(u_c3, u_c4, smoothstep(0.45, 0.88, length(w1))), smoothstep(0.3, 0.8, d))
-              : pal(d * 1.6 + length(w1) * 0.5 + shift, vec3(0.46, 0.36, 0.52), vec3(0.48, 0.42, 0.46), vec3(1.0, 0.92, 0.85), vec3(0.08, 0.32, 0.62));
-
-            float plume = smoothstep(1.25, 0.12, rad + (d - 0.5) * 0.72);
-            float lace = smoothstep(0.06, 0.0, abs(fract(d * 4.5) - 0.5));
-            vec3 edgeBg = u_usePal > 0.5 ? u_bg : vec3(0.04, 0.03, 0.09);
-            vec3 laceCol = u_usePal > 0.5 ? u_c3 : vec3(1.0, 0.88, 0.65);
-            vec3 col = mix(edgeBg, ink, plume);
-            col += laceCol * lace * 0.36 * plume;
-            col += vec3(0.9, 0.96, 1.0) * pow(smoothstep(0.58, 0.95, d), 3.0) * (0.3 + high * 0.65);
-            return col;
-          }
-
-          vec3 renderChromaOil(vec2 p, float t) {
-            float bass = u_audio.x, mid = u_audio.y, high = u_audio.z;
-            float shift = u_knobs.w * 1.5 + u_seed * 0.53;
-
-            vec2 q = vec2(fbm(p * 1.25 + t * 0.14), fbm(p * 1.25 - t * 0.11 + 3.1));
-            float h0 = fbm(p * 1.7 + q * (2.4 + u_knobs.y * 2.0) + t * 0.12 + bass * 0.28);
-            float hx = fbm((p + vec2(0.02, 0.0)) * 1.7 + q * (2.4 + u_knobs.y * 2.0) + t * 0.12);
-            float hy = fbm((p + vec2(0.0, 0.02)) * 1.7 + q * (2.4 + u_knobs.y * 2.0) + t * 0.12);
-
-            vec3 N = normalize(vec3((h0 - hx) * 18.0, (h0 - hy) * 18.0, 1.0));
-            vec3 V = vec3(0.0, 0.0, 1.0);
-            vec3 L1 = normalize(vec3(0.6, 0.7, 0.9));
-
-            float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.2);
-            float film = h0 * 3.6 + fresnel * 2.2 + shift + mid * 0.5;
-            vec3 irid = u_usePal > 0.5
-              ? mix(mix(u_c1, u_c2, 0.5 + 0.5 * sin(film * 3.1)), mix(u_c3, u_c4, 0.5 + 0.5 * cos(film * 2.3)), fresnel * 0.65 + 0.25)
-              : (0.5 + 0.5 * cos(6.28318 * (film + vec3(0.0, 0.33, 0.67))));
-
-            vec3 base = u_usePal > 0.5 ? u_bg : vec3(0.02, 0.025, 0.045);
-            vec3 col = mix(base, irid * (0.85 + fresnel * 0.8), smoothstep(0.28, 0.78, h0) * 0.82 + fresnel * 0.6);
-            float spec1 = pow(max(dot(reflect(-L1, N), V), 0.0), 28.0);
-            col += vec3(1.0, 0.96, 0.9) * spec1 * (0.7 + high * 0.85);
-            return col;
-          }
-
-          vec3 renderLiquidFractal(vec2 p, float t) {
-            float bass = u_audio.x, mid = u_audio.y, high = u_audio.z;
-            float shift = u_knobs.w * 1.4 + u_seed * 0.61;
-
-            vec2 z = p;
-            float acc = 0.0;
-            for (int i = 0; i < 4; i++) {
-              z = rot(0.35 + u_knobs.y * 0.5 + mid * 0.25) * z;
-              z += 0.38 * vec2(sin(z.y * 2.3 + t * 0.65), cos(z.x * 2.3 - t * 0.55));
-              acc += sin(z.x * 2.0 + z.y * 2.0) * 0.25;
-            }
-            float cell = fbm(z * 1.3 + t * 0.14);
-            float v = acc * 0.5 + cell;
-
-            vec3 col = u_usePal > 0.5
-              ? mix(mix(u_c1, u_c2, smoothstep(-0.15, 0.45, v)), mix(u_c4, u_c3, smoothstep(0.35, 0.85, cell)), smoothstep(0.1, 0.8, v))
-              : pal(v * 1.15 + shift, vec3(0.52, 0.48, 0.56), vec3(0.45, 0.44, 0.42), vec3(1.0, 0.95, 0.90), vec3(0.15, 0.42, 0.72));
-
-            float ridge = smoothstep(0.12, 0.0, abs(fract(v * 3.0) - 0.5));
-            vec3 darkBase = u_usePal > 0.5 ? u_bg : col * 0.22;
-            col = mix(darkBase, col * 1.12, smoothstep(-0.2, 0.65, v));
-            col += (u_usePal > 0.5 ? u_c3 : vec3(0.96, 0.98, 1.0)) * ridge * (0.28 + high * 0.65 + bass * 0.35);
-            return col;
-          }
-
           void main() {
             vec2 aspect = vec2(u_res.x / max(u_res.y, 1.0), 1.0);
             vec2 uv = (gl_FragCoord.xy / u_res - 0.5) * aspect;
-            uv = applyVortex(uv, aspect);
 
-            float scale = 1.35 + u_knobs.x * 2.2;
-            vec2 p = uv * scale;
-            float speed = 0.45 + (1.0 - u_knobs.z) * 0.9;
-            float t = u_time * speed;
+            // Pointer vortex warp
+            vec2 mp = (u_ptr.xy - 0.5) * aspect;
+            vec2 dp = uv - mp;
+            float pdist = length(dp) + 0.001;
+            uv = mp + rot(exp(-pdist * 3.8) * (0.35 + length(u_ptr.zw) * 0.6)) * dp;
 
+            float bass = u_audio.x, mid = u_audio.y, high = u_audio.z;
+            float kick = u_drums.x, snare = u_drums.y, pulse = u_drums.w;
+            float zoom = (1.35 + u_knobs.x * 2.0) * (1.0 - kick * 0.10);
+            vec2 p = uv * zoom;
+            float t = u_flowTime * 0.42;
+            float shift = u_knobs.w * 1.3 + u_seed * 0.41 + snare * 0.22;
             vec3 col = vec3(0.0);
-            if (u_mode == 0) col = renderInkMarble(p, t);
-            else if (u_mode == 1) col = renderPaintBloom(p, t);
-            else if (u_mode == 2) col = renderChromaOil(p, t);
-            else col = renderLiquidFractal(p, t);
+
+            if (u_mode == 0) {
+              // 05 INK MARBLE
+              float r = length(p);
+              p += normalize(p + 0.0001) * sin(r * 7.5 - t * 2.4) * (kick * 0.15 + pulse * 0.14);
+              vec2 q = vec2(fbm(p + t * 0.24), fbm(p + vec2(5.2, 1.3) - t * 0.20));
+              float f = fbm(p + (1.8 + u_knobs.y * 2.4 + bass * 2.0 + kick * 1.3) * q + t * 0.26);
+              vec3 c1 = u_usePal > 0.5 ? u_bg : vec3(0.03, 0.05, 0.11);
+              vec3 c2 = u_usePal > 0.5 ? u_c1 : vec3(0.08, 0.34, 0.88);
+              vec3 c3 = u_usePal > 0.5 ? u_c2 : vec3(0.10, 0.84, 0.85);
+              vec3 c4 = u_usePal > 0.5 ? u_c3 : vec3(0.96, 0.94, 0.90);
+              vec3 c5 = u_usePal > 0.5 ? u_c4 : pal(f * 1.4 + shift, vec3(0.55, 0.35, 0.55), vec3(0.45, 0.38, 0.35), vec3(1.0), vec3(0.05, 0.28, 0.58));
+              col = mix(c1, c2, smoothstep(0.14, 0.48, f));
+              col = mix(col, c3, smoothstep(0.38, 0.70, length(q)));
+              col = mix(col, c4, smoothstep(0.72, 0.90, f * q.x + 0.42));
+              col = mix(col, c5, smoothstep(0.05, 0.0, abs(f - 0.52) - 0.01) * 0.85);
+              col += vec3(0.95, 0.98, 1.0) * pow(smoothstep(0.64, 0.96, f), 2.5) * (0.35 + high * 0.65 + kick * 0.55);
+            } else if (u_mode == 1) {
+              // 06 PAINT BLOOM
+              float rad = length(p);
+              vec2 wp = p + normalize(p + 0.0001) * sin(rad * 7.0 - t * 2.8 - (kick + pulse) * 4.0) * (0.09 + bass * 0.20 + kick * 0.20);
+              vec2 w1 = vec2(fbm(wp * 1.6 + t * 0.22), fbm(wp * 1.6 - t * 0.18 + 4.2));
+              float d = fbm(wp * 2.2 + w1 * (2.3 + u_knobs.y * 1.8 + bass * 1.5));
+              vec3 ink = u_usePal > 0.5
+                ? mix(mix(u_c1, u_c2, smoothstep(0.15, 0.55, d)), mix(u_c3, u_c4, smoothstep(0.45, 0.88, length(w1))), smoothstep(0.3, 0.8, d))
+                : pal(d * 1.6 + length(w1) * 0.5 + shift, vec3(0.46, 0.36, 0.52), vec3(0.48, 0.42, 0.46), vec3(1.0, 0.92, 0.85), vec3(0.08, 0.32, 0.62));
+              float plume = smoothstep(1.32, 0.10, rad + (d - 0.5) * 0.70 - kick * 0.22);
+              float lace = smoothstep(0.065, 0.0, abs(fract(d * 4.5 + t * 0.15) - 0.5));
+              float ring = smoothstep(0.08, 0.0, abs(rad - (0.25 + (1.0 - kick) * 0.85))) * kick;
+              col = mix(u_usePal > 0.5 ? u_bg : vec3(0.04, 0.03, 0.09), ink, plume);
+              col += (u_usePal > 0.5 ? u_c3 : vec3(1.0, 0.88, 0.65)) * (lace * (0.4 + snare * 0.5) * plume + ring * 0.9);
+            } else if (u_mode == 2) {
+              // 07 CHROMA OIL
+              vec2 q = vec2(fbm(p * 1.3 + t * 0.22), fbm(p * 1.3 - t * 0.18 + 3.1));
+              float warp = 2.4 + u_knobs.y * 2.0 + bass * 1.6 + kick * 1.2;
+              float h0 = fbm(p * 1.6 + q * warp + t * 0.20 + bass * 0.35);
+              float hx = fbm((p + vec2(0.025, 0.0)) * 1.6 + q * warp + t * 0.20);
+              float hy = fbm((p + vec2(0.0, 0.025)) * 1.6 + q * warp + t * 0.20);
+              float nb = 16.0 + bass * 14.0 + kick * 14.0;
+              vec3 N = normalize(vec3((h0 - hx) * nb, (h0 - hy) * nb, 1.0));
+              vec3 V = vec3(0.0, 0.0, 1.0);
+              vec3 L = normalize(vec3(0.6, 0.7, 0.9));
+              float fres = pow(1.0 - max(dot(N, V), 0.0), 2.1);
+              float film = h0 * 3.5 + fres * 2.3 + shift + mid * 0.6;
+              vec3 irid = u_usePal > 0.5
+                ? mix(mix(u_c1, u_c2, 0.5 + 0.5 * sin(film * 3.1)), mix(u_c3, u_c4, 0.5 + 0.5 * cos(film * 2.3)), fres * 0.65 + 0.25)
+                : (0.5 + 0.5 * cos(6.28318 * (film + vec3(0.0, 0.33, 0.67))));
+              col = mix(u_usePal > 0.5 ? u_bg : vec3(0.02, 0.025, 0.045), irid * (0.9 + fres * 0.8 + kick * 0.35), smoothstep(0.24, 0.76, h0) * 0.84 + fres * 0.6);
+              col += vec3(1.0, 0.96, 0.9) * pow(max(dot(reflect(-L, N), V), 0.0), 22.0) * (0.75 + high * 0.85 + snare * 0.75);
+            } else {
+              // 08 LIQUID FRACTAL
+              vec2 z = p * (1.0 - kick * 0.14);
+              float acc = 0.0;
+              for (int i = 0; i < 3; i++) {
+                z = rot(0.38 + u_knobs.y * 0.55 + bass * 0.45 + mid * 0.25) * z;
+                z += (0.38 + bass * 0.16) * vec2(sin(z.y * 2.4 + t * 0.85), cos(z.x * 2.4 - t * 0.75));
+                acc += sin(z.x * 2.0 + z.y * 2.0) * 0.33;
+              }
+              float cell = fbm(z * 1.35 + t * 0.22);
+              float v = acc * 0.5 + cell;
+              col = u_usePal > 0.5
+                ? mix(mix(u_c1, u_c2, smoothstep(-0.15, 0.45, v)), mix(u_c4, u_c3, smoothstep(0.35, 0.85, cell)), smoothstep(0.1, 0.8, v))
+                : pal(v * 1.15 + shift, vec3(0.52, 0.48, 0.56), vec3(0.45, 0.44, 0.42), vec3(1.0, 0.95, 0.90), vec3(0.15, 0.42, 0.72));
+              float ridge = smoothstep(0.13, 0.0, abs(fract(v * 3.0 + t * 0.1) - 0.5));
+              col = mix(u_usePal > 0.5 ? u_bg : col * 0.22, col * (1.14 + kick * 0.28), smoothstep(-0.2, 0.65, v));
+              col += (u_usePal > 0.5 ? u_c3 : vec3(0.96, 0.98, 1.0)) * ridge * (0.32 + high * 0.65 + bass * 0.45 + snare * 0.55);
+            }
 
             float vig = 1.0 - dot(uv * 0.48, uv * 0.48);
             col *= clamp(vig, 0.35, 1.0);
@@ -1317,10 +1124,8 @@
           const s = gl.createShader(type);
           gl.shaderSource(s, src);
           gl.compileShader(s);
-          if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) return null;
-          return s;
+          return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
         };
-
         const vs = compile(gl.VERTEX_SHADER, vsSrc);
         const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
         if (!vs || !fs) return;
@@ -1333,7 +1138,6 @@
 
         this.prog = prog;
         gl.useProgram(prog);
-
         const buf = gl.createBuffer();
         gl.bindBuffer(gl.ARRAY_BUFFER, buf);
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
@@ -1342,45 +1146,44 @@
         gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
         this.u = {
-          res:    gl.getUniformLocation(prog, 'u_res'),
-          time:   gl.getUniformLocation(prog, 'u_time'),
-          mode:   gl.getUniformLocation(prog, 'u_mode'),
-          audio:  gl.getUniformLocation(prog, 'u_audio'),
-          knobs:  gl.getUniformLocation(prog, 'u_knobs'),
-          ptr:    gl.getUniformLocation(prog, 'u_ptr'),
-          pulse:  gl.getUniformLocation(prog, 'u_pulse'),
-          seed:   gl.getUniformLocation(prog, 'u_seed'),
+          res: gl.getUniformLocation(prog, 'u_res'),
+          flowTime: gl.getUniformLocation(prog, 'u_flowTime'),
+          mode: gl.getUniformLocation(prog, 'u_mode'),
+          audio: gl.getUniformLocation(prog, 'u_audio'),
+          drums: gl.getUniformLocation(prog, 'u_drums'),
+          knobs: gl.getUniformLocation(prog, 'u_knobs'),
+          ptr: gl.getUniformLocation(prog, 'u_ptr'),
+          seed: gl.getUniformLocation(prog, 'u_seed'),
           usePal: gl.getUniformLocation(prog, 'u_usePal'),
-          bg:     gl.getUniformLocation(prog, 'u_bg'),
-          c1:     gl.getUniformLocation(prog, 'u_c1'),
-          c2:     gl.getUniformLocation(prog, 'u_c2'),
-          c3:     gl.getUniformLocation(prog, 'u_c3'),
-          c4:     gl.getUniformLocation(prog, 'u_c4')
+          bg: gl.getUniformLocation(prog, 'u_bg'),
+          c1: gl.getUniformLocation(prog, 'u_c1'),
+          c2: gl.getUniformLocation(prog, 'u_c2'),
+          c3: gl.getUniformLocation(prog, 'u_c3'),
+          c4: gl.getUniformLocation(prog, 'u_c4')
         };
         this.ready = true;
       }
 
       resize(w, h) {
-        // Cap WebGL internal resolution at 480x270 for locked 60fps with zero GPU stall
         const aspect = w / Math.max(h, 1);
-        const targetW = Math.min(480, Math.max(160, Math.floor(w * 0.5)));
-        const targetH = Math.min(270, Math.max(90, Math.floor(targetW / Math.max(aspect, 0.5))));
-        this.canvas.width = targetW;
-        this.canvas.height = targetH;
-        if (this.gl) this.gl.viewport(0, 0, targetW, targetH);
+        const tw = Math.min(320, Math.max(160, Math.floor(w * 0.4)));
+        const th = Math.min(180, Math.max(90, Math.floor(tw / Math.max(aspect, 0.5))));
+        this.canvas.width = tw;
+        this.canvas.height = th;
+        if (this.gl) this.gl.viewport(0, 0, tw, th);
       }
 
-      render(mode, time, f, ptr, pulse, seed, pal) {
+      render(mode, flowTime, f, ptr, pulse, seed, pal) {
         if (!this.ready || !this.gl) return false;
         const gl = this.gl;
         gl.useProgram(this.prog);
         gl.uniform2f(this.u.res, this.canvas.width, this.canvas.height);
-        gl.uniform1f(this.u.time, time);
+        gl.uniform1f(this.u.flowTime, flowTime);
         gl.uniform1i(this.u.mode, mode);
         gl.uniform4f(this.u.audio, f.bass, f.mid, f.high, f.energy);
+        gl.uniform4f(this.u.drums, f.kickEnv, f.snareEnv, f.subBass, pulse);
         gl.uniform4f(this.u.knobs, KNOBS.blue, KNOBS.ochre, KNOBS.gray, KNOBS.orange);
         gl.uniform4f(this.u.ptr, ptr.nx, 1.0 - ptr.ny, ptr.vx * 0.002, -ptr.vy * 0.002);
-        gl.uniform1f(this.u.pulse, pulse);
         gl.uniform1f(this.u.seed, seed);
         gl.uniform1f(this.u.usePal, pal.isNative ? 0.0 : 1.0);
         gl.uniform3fv(this.u.bg, pal.rgb.bg);
@@ -1394,7 +1197,7 @@
     }
 
     // =========================================================================
-    // 4. ULTRA-FAST OFFSCREEN TRANSITION ENGINE (ZERO FULL-CANVAS GETIMAGEDATA)
+    // 4. ZERO-GETIMAGEDATA TRANSITION ENGINE (PURE FAST drawImage SLICING)
     // =========================================================================
     class TransitionEngine {
       constructor() {
@@ -1402,20 +1205,11 @@
         this.mode = 'mosh';
         this.currentEffect = 'mosh';
         this.progress = 0;
-        this.duration = 0.68;
+        this.duration = 0.62;
         this.autoIdx = 0;
-
         this.fromCanvas = document.createElement('canvas');
         this.fromCtx = this.fromCanvas.getContext('2d');
-
-        // Tiny 160x90 retro buffer for PIXEL SORT & DITHER WIPE (<1ms per frame)
-        this.tinyCanvas = document.createElement('canvas');
-        this.tinyCanvas.width = 160;
-        this.tinyCanvas.height = 90;
-        this.tinyCtx = this.tinyCanvas.getContext('2d');
-
         this.blocks = [];
-        this.bayer4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
       }
 
       resize(w, h) {
@@ -1424,8 +1218,7 @@
       }
 
       trigger(sourceCanvas, forcedMode = null) {
-        const w = this.fromCanvas.width;
-        const h = this.fromCanvas.height;
+        const w = this.fromCanvas.width, h = this.fromCanvas.height;
         this.fromCtx.clearRect(0, 0, w, h);
         this.fromCtx.drawImage(sourceCanvas, 0, 0, w, h);
 
@@ -1438,23 +1231,23 @@
         this.currentEffect = fx;
         this.active = true;
         this.progress = 0;
-        this.duration = 0.58 + KNOBS.orange * 0.3;
+        this.duration = 0.55 + KNOBS.orange * 0.28;
 
         if (fx === 'mosh' || fx === 'dissolve') {
           this.blocks = [];
-          const count = fx === 'dissolve' ? 42 : Math.floor(24 + KNOBS.orange * 32);
+          const count = fx === 'dissolve' ? 36 : Math.floor(20 + KNOBS.orange * 26);
           for (let i = 0; i < count; i++) {
-            const bw = fx === 'dissolve' ? 14 + Math.random() * 22 : 24 + Math.floor(Math.random() * (w * 0.16));
-            const bh = fx === 'dissolve' ? 14 + Math.random() * 22 : 16 + Math.floor(Math.random() * (h * 0.15));
+            const bw = fx === 'dissolve' ? 14 + Math.random() * 20 : 24 + Math.floor(Math.random() * (w * 0.16));
+            const bh = fx === 'dissolve' ? 14 + Math.random() * 20 : 16 + Math.floor(Math.random() * (h * 0.15));
             const angle = (Math.random() > 0.5 ? 0 : Math.PI) + (Math.random() - 0.5) * 1.1;
-            const speed = 120 + Math.random() * (320 + KNOBS.orange * 340);
+            const speed = 130 + Math.random() * (320 + KNOBS.orange * 320);
             this.blocks.push({
               x: Math.random() * Math.max(1, w - bw),
               y: Math.random() * Math.max(1, h - bh),
               w: bw, h: bh,
               vx: Math.cos(angle) * speed,
               vy: Math.sin(angle) * speed,
-              rgb: (Math.random() - 0.5) * (10 + KNOBS.orange * 22)
+              rgb: (Math.random() - 0.5) * (10 + KNOBS.orange * 20)
             });
           }
         }
@@ -1462,25 +1255,17 @@
 
       render(ctx, incomingCanvas, dt, f) {
         if (!this.active) return false;
-        const w = this.fromCanvas.width;
-        const h = this.fromCanvas.height;
-
+        const w = this.fromCanvas.width, h = this.fromCanvas.height;
         this.progress += dt / this.duration;
-        if (this.progress >= 1) {
-          this.active = false;
-          return false;
-        }
+        if (this.progress >= 1) { this.active = false; return false; }
 
         const p = this.progress;
-        const ease = 1 - Math.pow(1 - p, 2);
-
         if (this.currentEffect === 'mosh' || this.currentEffect === 'dissolve') {
           ctx.drawImage(incomingCanvas, 0, 0, w, h);
           ctx.save();
           ctx.globalAlpha = clamp(1 - p * 1.15, 0, 1);
           ctx.drawImage(this.fromCanvas, 0, 0, w, h);
           ctx.restore();
-
           const boost = 1 + f.bass * 1.6 + KNOBS.orange * 1.2;
           for (let i = 0; i < this.blocks.length; i++) {
             const b = this.blocks[i];
@@ -1501,62 +1286,42 @@
           ctx.drawImage(incomingCanvas, 0, 0, w, h);
           ctx.save();
           ctx.globalAlpha = clamp(1 - p * 1.05, 0, 1);
-          const strips = 26;
-          const sw = Math.ceil(w / strips);
+          const strips = 24, sw = Math.ceil(w / strips);
           for (let i = 0; i < strips; i++) {
             const drip = (Math.sin(i * 0.55 + p * 6) * 0.5 + 0.5) * h * p * 1.25;
             ctx.drawImage(this.fromCanvas, i * sw, 0, sw, h, i * sw, drip, sw + 1, h);
           }
           ctx.restore();
         } else if (this.currentEffect === 'sort') {
-          // Crisp retro pixel sort on tiny 160x90 offscreen buffer
-          const tw = 160, th = 90;
-          this.tinyCtx.drawImage(incomingCanvas, 0, 0, tw, th);
-          const cols = 32;
-          const cw = tw / cols;
+          ctx.drawImage(incomingCanvas, 0, 0, w, h);
+          const cols = 28, cw = Math.ceil(w / cols);
           for (let c = 0; c < cols; c++) {
             const delay = (Math.sin(c * 1.7) * 0.5 + 0.5) * 0.42;
             const lp = clamp((p - delay) / 0.58, 0, 1);
             if (lp < 1) {
-              this.tinyCtx.drawImage(this.fromCanvas, c * (w / cols), 0, w / cols, h, c * cw, lp * lp * th * 1.15, cw, th * (1 + lp * 2.4));
+              ctx.drawImage(this.fromCanvas, c * cw, 0, cw, h, c * cw, lp * lp * h * 1.15, cw, h * (1 + lp * 2.2));
             }
           }
-          ctx.save();
-          ctx.imageSmoothingEnabled = false;
-          ctx.drawImage(this.tinyCanvas, 0, 0, w, h);
-          ctx.restore();
         } else if (this.currentEffect === 'glitch') {
           ctx.drawImage(p > 0.45 ? incomingCanvas : this.fromCanvas, 0, 0, w, h);
-          const slices = 14;
-          const sh = Math.ceil(h / slices);
+          const slices = 12, sh = Math.ceil(h / slices);
           for (let s = 0; s < slices; s++) {
-            const tear = (Math.random() - 0.5) * (60 + KNOBS.orange * 120) * (1 - p);
-            const src = Math.random() > p ? this.fromCanvas : incomingCanvas;
-            ctx.drawImage(src, 0, s * sh, w, sh, tear, s * sh, w, sh);
+            const tear = (Math.random() - 0.5) * (60 + KNOBS.orange * 110) * (1 - p);
+            ctx.drawImage(Math.random() > p ? this.fromCanvas : incomingCanvas, 0, s * sh, w, sh, tear, s * sh, w, sh);
           }
         } else if (this.currentEffect === 'dither') {
-          // Crisp Bayer 4x4 dither wipe on tiny 160x90 buffer
-          const tw = 160, th = 90;
-          this.tinyCtx.drawImage(this.fromCanvas, 0, 0, tw, th);
-          const threshold = Math.floor(ease * 16);
-          const cell = 2;
-          this.tinyCtx.save();
-          this.tinyCtx.beginPath();
-          for (let y = 0; y < th; y += cell) {
-            const by = (y >> 1) & 3;
-            for (let x = 0; x < tw; x += cell) {
-              const bx = (x >> 1) & 3;
-              if (this.bayer4[by * 4 + bx] < threshold) this.tinyCtx.rect(x, y, cell, cell);
+          // Pure drawImage checkerboard tile wipe (zero getImageData)
+          ctx.drawImage(this.fromCanvas, 0, 0, w, h);
+          const cols = 16, rows = 9;
+          const tw = Math.ceil(w / cols), th = Math.ceil(h / rows);
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const order = ((r * 7 + c * 13) % 16) / 16;
+              if (p > order) {
+                ctx.drawImage(incomingCanvas, c * tw, r * th, tw, th, c * tw, r * th, tw, th);
+              }
             }
           }
-          this.tinyCtx.clip();
-          this.tinyCtx.drawImage(incomingCanvas, 0, 0, tw, th);
-          this.tinyCtx.restore();
-
-          ctx.save();
-          ctx.imageSmoothingEnabled = false;
-          ctx.drawImage(this.tinyCanvas, 0, 0, w, h);
-          ctx.restore();
         }
         return true;
       }
@@ -1578,20 +1343,19 @@
 
         this.width = 640;
         this.height = 360;
-        this.dpr = 1;
-
-        this.sceneIndex = 4; // Start on Bank 2: 05 INK MARBLE
+        this.sceneIndex = 4;
         this.activeBank = 1;
         this.paletteIndex = 0;
         this.seed = 1;
         this.time = 0;
-        this.beatPulse = 0;
+        this.flowTime = 0;
         this.pulseBoost = 0;
 
         this.pointer = { x: 0, y: 0, nx: 0.5, ny: 0.5, vx: 0, vy: 0, down: false, active: false };
+        this._curlOut = [0, 0];
 
-        // Typed-Array Particle Pool (2,200 max for silky 60fps)
-        this.P_MAX = 2200;
+        // Strictly capped at 1,200 particles
+        this.P_MAX = 1200;
         this.px = new Float32Array(this.P_MAX);
         this.py = new Float32Array(this.P_MAX);
         this.pvx = new Float32Array(this.P_MAX);
@@ -1601,11 +1365,12 @@
         this.psize = new Float32Array(this.P_MAX);
 
         this.cwoParticles = [];
-        for (let i = 0; i < 24; i++) {
-          this.cwoParticles.push({ a: Math.random() * Math.PI * 2, r: Math.random() * 0.82, sp: (Math.random() - 0.5) * 2.5 });
+        for (let i = 0; i < 20; i++) {
+          this.cwoParticles.push({ a: Math.random() * Math.PI * 2, r: Math.random() * 0.82, sp: (Math.random() - 0.5) * 4.5 });
         }
         this.punchJab = 0;
         this.punchSide = 1;
+        this.cwoWave = 0;
 
         this.resize();
         this._initParticles();
@@ -1616,16 +1381,13 @@
         if (!container) return;
         const cw = Math.max(160, container.clientWidth);
         const ch = Math.max(120, container.clientHeight);
-        // Cap internal logical size to max 1120x630 and DPR <= 1.5
-        const scale = Math.min(1, 1120 / cw, 630 / ch);
+        // Strictly cap main 2D canvas to max 960x540 at DPR = 1
+        const scale = Math.min(1, 960 / cw, 540 / ch);
         this.width = Math.max(160, Math.floor(cw * scale));
         this.height = Math.max(120, Math.floor(ch * scale));
-        this.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
-        this.canvas.width = Math.floor(this.width * this.dpr);
-        this.canvas.height = Math.floor(this.height * this.dpr);
-        this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-
+        this.canvas.width = this.width;
+        this.canvas.height = this.height;
         this.sceneCanvas.width = this.width;
         this.sceneCanvas.height = this.height;
         this.liquidGL.resize(this.width, this.height);
@@ -1639,11 +1401,11 @@
           const a = Math.random() * Math.PI * 2;
           this.px[i] = cx + Math.cos(a) * R;
           this.py[i] = cy + Math.sin(a) * R;
-          this.pvx[i] = Math.cos(a) * (12 + Math.random() * 40);
-          this.pvy[i] = Math.sin(a) * (12 + Math.random() * 40);
-          this.pmax[i] = 1.2 + Math.random() * 2.2;
+          this.pvx[i] = Math.cos(a) * (16 + Math.random() * 44);
+          this.pvy[i] = Math.sin(a) * (16 + Math.random() * 44);
+          this.pmax[i] = 1.0 + Math.random() * 1.8;
           this.plife[i] = Math.random() * this.pmax[i];
-          this.psize[i] = 0.8 + Math.random() * 1.4;
+          this.psize[i] = 1.1 + Math.random() * 1.5;
         }
       }
 
@@ -1651,12 +1413,13 @@
         this.pulseBoost = 1.0;
         this.punchJab = 1.0;
         this.punchSide *= -1;
+        this.cwoWave = 1.0;
         const cx = nx * this.width, cy = ny * this.height;
-        for (let i = 0; i < this.P_MAX; i += 2) {
+        for (let i = 0; i < this.P_MAX; i++) {
           const dx = this.px[i] - cx, dy = this.py[i] - cy;
           const dist = Math.hypot(dx, dy) + 1;
-          if (dist < 260) {
-            const force = (1 - dist / 260) * 180;
+          if (dist < 240) {
+            const force = (1 - dist / 240) * 200;
             this.pvx[i] += (dx / dist) * force;
             this.pvy[i] += (dy / dist) * force;
           }
@@ -1706,21 +1469,29 @@
       render(dt) {
         const f = this.audio.features;
         const pal = this.getPalette();
-        this.time += dt * (0.72 + f.energy * 0.85);
+
+        const speedMult = 0.65 + KNOBS.gray * 0.95 + KNOBS.orange * 0.55;
+        this.flowTime += dt * (2.6 + f.bass * 5.5 + f.kickEnv * 9.0) * speedMult;
+        this.time += dt * (1.8 + f.energy * 2.2 + f.kickEnv * 3.0);
+
         if (f.isBeat) {
-          this.beatPulse = 1.0;
           this.punchJab = 1.0;
-          this.punchSide *= -1;
+          this.punchSide = 1;
+          this.cwoWave = 1.0;
         } else {
-          this.beatPulse *= 0.86;
-          this.punchJab *= 0.82;
+          this.cwoWave *= 0.90;
         }
-        this.pulseBoost *= 0.9;
+        if (f.isSnare) {
+          this.punchJab = Math.max(this.punchJab, 0.95);
+          this.punchSide = -1;
+        }
+        this.punchJab *= 0.80;
+        this.pulseBoost *= 0.88;
         this.pointer.vx *= 0.9;
         this.pointer.vy *= 0.9;
 
         if (this.sceneIndex < 4) {
-          const fade = clamp(0.30 - KNOBS.gray * 0.24 - f.sustain * 0.05, 0.05, 0.4);
+          const fade = clamp(0.32 - KNOBS.gray * 0.22 - f.sustain * 0.05, 0.08, 0.42);
           this.sctx.fillStyle = pal.isNative ? `rgba(0, 0, 0, ${fade})` : hexToRgba(pal.bg, fade);
           this.sctx.fillRect(0, 0, this.width, this.height);
         } else {
@@ -1747,57 +1518,61 @@
         }
       }
 
-      // =======================================================================
-      // BANK 1 — PARTICLES (TOUCHDESIGNER GENERATIVE, ZERO SHADOWBLUR IN LOOPS)
-      // =======================================================================
+      // BANK 1 — PARTICLES (1,200 MAX, ZERO SHADOWBLUR)
       _drawRingFlow(f, dt) {
         const ctx = this.sctx, w = this.width, h = this.height;
         const pal = this.getPalette();
         const isMono = pal.isNative || pal.id === 'monochrome';
         const cx = w * 0.5, cy = h * 0.5;
-        const R = Math.min(w, h) * (0.20 + KNOBS.blue * 0.1 + f.bass * 0.04 + this.beatPulse * 0.025);
-        const count = Math.floor(1500 + KNOBS.blue * 700);
-        const curlAmp = 35 + KNOBS.ochre * 170 + f.mid * 130 + f.bass * 110;
-        const freq = 0.0045 + KNOBS.ochre * 0.004;
+        const R = Math.min(w, h) * (0.19 + KNOBS.blue * 0.09 + f.bass * 0.08 + f.kickEnv * 0.09);
+        const count = Math.floor(700 + KNOBS.blue * 500);
+        const curlAmp = 95 + KNOBS.ochre * 260 + f.mid * 200 + f.bass * 300 + f.kickEnv * 340;
+        const freq = 0.005 + KNOBS.ochre * 0.004;
+        const stepDt = dt * (1.8 + f.bass * 1.6 + f.kickEnv * 2.2);
 
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
         for (let i = 0; i < count; i++) {
-          this.plife[i] -= dt * (0.55 + f.high * 0.6);
+          this.plife[i] -= dt * (1.1 + f.high * 0.9 + f.kickEnv * 0.7);
           if (this.plife[i] <= 0) {
             const a = Math.random() * Math.PI * 2;
             this.px[i] = cx + Math.cos(a) * R;
             this.py[i] = cy + Math.sin(a) * R;
-            const kick = 18 + f.bass * 90 + KNOBS.orange * 65 + this.pulseBoost * 110;
-            this.pvx[i] = Math.cos(a) * kick + (Math.random() - 0.5) * 14;
-            this.pvy[i] = Math.sin(a) * kick + (Math.random() - 0.5) * 14;
-            this.pmax[i] = 1.1 + Math.random() * (1.8 + KNOBS.gray * 1.2);
+            const kick = 48 + f.bass * 180 + f.kickEnv * 260 + KNOBS.orange * 120 + this.pulseBoost * 160;
+            this.pvx[i] = Math.cos(a) * kick + (Math.random() - 0.5) * 24;
+            this.pvy[i] = Math.sin(a) * kick + (Math.random() - 0.5) * 24;
+            this.pmax[i] = 0.8 + Math.random() * (1.2 + KNOBS.gray * 0.7);
             this.plife[i] = this.pmax[i];
           }
-          const [nx, ny] = curlNoise2D(this.px[i] * freq, this.py[i] * freq, this.time * 0.6 + this.seed);
-          this.pvx[i] = this.pvx[i] * 0.96 + nx * curlAmp * dt;
-          this.pvy[i] = this.pvy[i] * 0.96 + ny * curlAmp * dt;
+          curlField(this.px[i] * freq, this.py[i] * freq, this.flowTime * 0.35 + this.seed, this._curlOut);
+          this.pvx[i] = this.pvx[i] * 0.95 + this._curlOut[0] * curlAmp * dt;
+          this.pvy[i] = this.pvy[i] * 0.95 + this._curlOut[1] * curlAmp * dt;
 
+          if (f.isBeat && (i & 3) === 0) {
+            const dx = this.px[i] - cx, dy = this.py[i] - cy;
+            const d = Math.hypot(dx, dy) + 1;
+            const burst = 140 + KNOBS.orange * 180;
+            this.pvx[i] += (dx / d) * burst;
+            this.pvy[i] += (dy / d) * burst;
+          }
           if (this.pointer.active) {
             const dx = this.px[i] - this.pointer.x, dy = this.py[i] - this.pointer.y;
             const d2 = dx * dx + dy * dy;
-            if (d2 < 16000) {
-              const k = (1 - d2 / 16000) * 12;
+            if (d2 < 14000) {
+              const k = (1 - d2 / 14000) * 16;
               this.pvx[i] += this.pointer.vx * k * dt;
               this.pvy[i] += this.pointer.vy * k * dt;
             }
           }
-          this.px[i] += this.pvx[i] * dt;
-          this.py[i] += this.pvy[i] * dt;
+          this.px[i] += this.pvx[i] * stepDt;
+          this.py[i] += this.pvy[i] * stepDt;
 
-          const alpha = clamp((this.plife[i] / this.pmax[i]) * 0.85, 0, 0.9);
-          ctx.fillStyle = isMono ? `rgba(255, 255, 255, ${alpha})` : hexToRgba(pal.arr[i & 3], alpha);
+          const alpha = clamp((this.plife[i] / this.pmax[i]) * 0.9, 0, 0.95);
+          ctx.fillStyle = isMono ? `rgba(255,255,255,${alpha})` : hexToRgba(pal.arr[i & 3], alpha);
           ctx.fillRect(this.px[i], this.py[i], this.psize[i], this.psize[i]);
         }
-
-        // Glow ring drawn once outside particle loop
-        ctx.strokeStyle = isMono ? 'rgba(255, 255, 255, 0.92)' : pal.c3;
-        ctx.lineWidth = 2.0 + this.beatPulse * 1.6;
+        ctx.strokeStyle = isMono ? 'rgba(255,255,255,0.95)' : (f.snareEnv > 0.4 ? pal.c2 : pal.c3);
+        ctx.lineWidth = 2.0 + f.kickEnv * 3.8 + f.bass * 1.5;
         ctx.beginPath();
         ctx.arc(cx, cy, R, 0, Math.PI * 2);
         ctx.stroke();
@@ -1809,46 +1584,40 @@
         const pal = this.getPalette();
         const isMono = pal.isNative || pal.id === 'monochrome';
         const cx = w * 0.5, cy = h * 0.5;
-        const R = Math.min(w, h) * (0.16 + KNOBS.blue * 0.08 + f.sub * 0.04);
-        const count = Math.floor(1400 + KNOBS.blue * 700);
+        const R = Math.min(w, h) * (0.15 + KNOBS.blue * 0.08 + f.subBass * 0.06 + f.kickEnv * 0.07);
+        const count = Math.floor(650 + KNOBS.blue * 550);
+        const warp = 2.0 + f.bass * 2.6 + f.kickEnv * 4.2;
 
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
         for (let i = 0; i < count; i++) {
-          this.plife[i] -= dt * (0.75 + f.energy * 0.8);
+          this.plife[i] -= dt * (1.4 + f.energy * 1.4 + f.kickEnv * 1.6);
           if (this.plife[i] <= 0) {
             const a = Math.random() * Math.PI * 2;
-            const wobble = Math.sin(a * 6 + this.time * 3) * (6 + KNOBS.ochre * 16);
+            const wobble = Math.sin(a * 6 + this.flowTime) * (8 + KNOBS.ochre * 18 + f.bass * 14);
             this.px[i] = cx + Math.cos(a) * (R + wobble);
             this.py[i] = cy + Math.sin(a) * (R + wobble);
-            const speed = 65 + Math.random() * 130 + f.bass * 220 + KNOBS.orange * 140;
+            const speed = 130 + Math.random() * 190 + f.bass * 340 + f.kickEnv * 400 + KNOBS.orange * 160;
             this.pvx[i] = Math.cos(a) * speed;
             this.pvy[i] = Math.sin(a) * speed;
-            this.pmax[i] = 0.8 + Math.random() * 1.3;
+            this.pmax[i] = 0.5 + Math.random() * 0.8;
             this.plife[i] = this.pmax[i];
           }
           const ox = this.px[i], oy = this.py[i];
-          this.px[i] += this.pvx[i] * dt;
-          this.py[i] += this.pvy[i] * dt;
+          this.px[i] += this.pvx[i] * dt * warp;
+          this.py[i] += this.pvy[i] * dt * warp;
 
-          const alpha = clamp(this.plife[i] / this.pmax[i], 0, 0.9);
-          ctx.strokeStyle = isMono ? `rgba(255, 255, 255, ${alpha * 0.82})` : hexToRgba(pal.arr[i & 3], alpha * 0.85);
-          ctx.lineWidth = this.psize[i] * 0.8;
-          ctx.beginPath();
-          ctx.moveTo(ox, oy);
-          ctx.lineTo(this.px[i], this.py[i]);
-          ctx.stroke();
+          const alpha = clamp(this.plife[i] / this.pmax[i], 0, 0.92);
+          ctx.strokeStyle = isMono ? `rgba(255,255,255,${alpha * 0.85})` : hexToRgba(pal.arr[i & 3], alpha * 0.88);
+          ctx.lineWidth = this.psize[i] * (0.85 + f.kickEnv * 0.5);
+          ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(this.px[i], this.py[i]); ctx.stroke();
         }
         ctx.globalCompositeOperation = 'source-over';
         ctx.fillStyle = pal.isNative ? '#000000' : pal.bg;
-        ctx.beginPath();
-        ctx.arc(cx, cy, R * 0.98, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = isMono ? '#FFFFFF' : pal.c2;
-        ctx.lineWidth = 2 + this.beatPulse * 2;
-        ctx.beginPath();
-        ctx.arc(cx, cy, R, 0, Math.PI * 2);
-        ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx, cy, R * 0.98, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = isMono ? '#FFFFFF' : (f.snareEnv > 0.35 ? pal.c3 : pal.c2);
+        ctx.lineWidth = 2.2 + f.kickEnv * 4.5 + f.snareEnv * 2.5;
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
         ctx.restore();
       }
 
@@ -1857,36 +1626,35 @@
         const pal = this.getPalette();
         const isMono = pal.isNative || pal.id === 'monochrome';
         const cx = w * 0.5, cy = h * 0.5;
-        const ax1 = cx + Math.cos(this.time * 0.8 + this.seed) * w * 0.22;
-        const ay1 = cy + Math.sin(this.time * 1.1) * h * 0.22;
-        const ax2 = cx - Math.cos(this.time * 0.65) * w * 0.22;
-        const ay2 = cy - Math.sin(this.time * 0.9 + this.seed) * h * 0.22;
-        const count = Math.floor(1500 + KNOBS.blue * 700);
+        const ax1 = cx + Math.cos(this.flowTime * 0.48 + this.seed) * w * 0.24;
+        const ay1 = cy + Math.sin(this.flowTime * 0.62) * h * 0.24;
+        const ax2 = cx - Math.cos(this.flowTime * 0.42) * w * 0.24;
+        const ay2 = cy - Math.sin(this.flowTime * 0.55 + this.seed) * h * 0.24;
+        const count = Math.floor(700 + KNOBS.blue * 500);
+        const stepDt = dt * (1.7 + f.bass * 1.4);
 
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
         for (let i = 0; i < count; i++) {
-          const tx = (i & 1) ? ax1 : ax2;
-          const ty = (i & 1) ? ay1 : ay2;
+          const tx = (i & 1) ? ax1 : ax2, ty = (i & 1) ? ay1 : ay2;
           const dx = tx - this.px[i], dy = ty - this.py[i];
-          const dist = Math.hypot(dx, dy) + 18;
-          const pull = (360 + f.bass * 480) / dist;
-
-          this.pvx[i] = this.pvx[i] * 0.965 + (dx / dist * pull - dy / dist * pull * (0.6 + KNOBS.ochre)) * dt * 12;
-          this.pvy[i] = this.pvy[i] * 0.965 + (dy / dist * pull + dx / dist * pull * (0.6 + KNOBS.ochre)) * dt * 12;
-          if (f.isBeat && Math.random() < 0.08) {
-            this.pvx[i] -= (dx / dist) * (150 + KNOBS.orange * 200);
-            this.pvy[i] -= (dy / dist) * (150 + KNOBS.orange * 200);
+          const dist = Math.hypot(dx, dy) + 16;
+          const pull = (620 + f.bass * 950) / dist;
+          this.pvx[i] = this.pvx[i] * 0.95 + (dx / dist * pull - dy / dist * pull * (0.7 + KNOBS.ochre)) * dt * 18;
+          this.pvy[i] = this.pvy[i] * 0.95 + (dy / dist * pull + dx / dist * pull * (0.7 + KNOBS.ochre)) * dt * 18;
+          if (f.isBeat && (i & 3) === 0) {
+            this.pvx[i] -= (dx / dist) * (280 + KNOBS.orange * 260);
+            this.pvy[i] -= (dy / dist) * (280 + KNOBS.orange * 260);
           }
-          this.px[i] += this.pvx[i] * dt;
-          this.py[i] += this.pvy[i] * dt;
+          this.px[i] += this.pvx[i] * stepDt;
+          this.py[i] += this.pvy[i] * stepDt;
           if (this.px[i] < 0 || this.px[i] > w || this.py[i] < 0 || this.py[i] > h) {
             this.px[i] = cx + (Math.random() - 0.5) * 160;
             this.py[i] = cy + (Math.random() - 0.5) * 160;
           }
           ctx.fillStyle = isMono
-            ? ((i & 1) ? 'rgba(255,255,255,0.78)' : 'rgba(200,200,210,0.65)')
-            : hexToRgba(pal.arr[i & 3], 0.78);
+            ? ((i & 1) ? 'rgba(255,255,255,0.85)' : 'rgba(200,200,210,0.70)')
+            : hexToRgba(pal.arr[i & 3], 0.84);
           ctx.fillRect(this.px[i], this.py[i], this.psize[i], this.psize[i]);
         }
         ctx.restore();
@@ -1896,8 +1664,8 @@
         const ctx = this.sctx, w = this.width, h = this.height;
         const pal = this.getPalette();
         const isMono = pal.isNative || pal.id === 'monochrome';
-        const strands = 14 + Math.floor(KNOBS.blue * 14);
-        const pts = 64;
+        const strands = 14 + Math.floor(KNOBS.blue * 12);
+        const pts = 56;
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
         for (let s = 0; s < strands; s++) {
@@ -1906,28 +1674,26 @@
           for (let i = 0; i <= pts; i++) {
             const t = i / pts;
             const x = t * w;
-            const wave1 = Math.sin(t * (3.5 + KNOBS.ochre * 4) + this.time * 1.4 + u * 5) * (h * 0.16 + f.bass * 60);
-            const wave2 = Math.cos(t * 7.2 - this.time * 2.1 + u * 9) * (18 + f.mid * 50);
-            const y = h * 0.5 + wave1 + wave2 + (u - 0.5) * h * 0.35;
+            const wave1 = Math.sin(t * (3.8 + KNOBS.ochre * 4.5) + this.flowTime * 0.72 + u * 5) * (h * 0.16 + f.bass * 95 + f.kickEnv * 85);
+            const wave2 = Math.cos(t * 7.8 - this.flowTime * 1.05 + u * 9) * (22 + f.mid * 70 + f.snareEnv * 55);
+            const y = h * 0.5 + wave1 + wave2 + (u - 0.5) * h * 0.36;
             if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
           }
           ctx.strokeStyle = isMono
-            ? (s % 4 === 0 ? 'rgba(255,255,255,0.75)' : 'rgba(255,255,255,0.28)')
-            : hexToRgba(pal.arr[s & 3], s % 4 === 0 ? 0.85 : 0.42);
-          ctx.lineWidth = s % 4 === 0 ? 1.5 : 0.85;
+            ? (s % 4 === 0 ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.34)')
+            : hexToRgba(pal.arr[s & 3], s % 4 === 0 ? 0.9 : 0.48);
+          ctx.lineWidth = (s % 4 === 0 ? 1.6 : 0.9) + f.kickEnv * 1.4;
           ctx.stroke();
         }
         ctx.restore();
       }
 
-      // =======================================================================
       // BANK 2 — LIQUID ART (WEBGL GLSL BLIT + 2D FALLBACK)
-      // =======================================================================
       _drawLiquidArt(mode, f) {
         const pal = this.getPalette();
         const ok = this.liquidGL.render(
-          mode, this.time, f, this.pointer,
-          this.pulseBoost + this.beatPulse * 0.5, this.seed, pal
+          mode, this.flowTime, f, this.pointer,
+          this.pulseBoost + f.kickEnv * 0.65, this.seed, pal
         );
         if (ok) {
           this.sctx.save();
@@ -1935,11 +1701,12 @@
           this.sctx.drawImage(this.liquidGL.canvas, 0, 0, this.width, this.height);
           this.sctx.restore();
         } else {
-          // Graceful 2D fallback if WebGL is unavailable
           const ctx = this.sctx, w = this.width, h = this.height;
           const grad = ctx.createRadialGradient(
-            w * (0.5 + Math.sin(this.time) * 0.15), h * (0.5 + Math.cos(this.time * 0.8) * 0.15), 20,
-            w * 0.5, h * 0.5, Math.max(w, h) * 0.7
+            w * (0.5 + Math.sin(this.flowTime * 0.4) * 0.18),
+            h * (0.5 + Math.cos(this.flowTime * 0.35) * 0.18),
+            20 + f.kickEnv * 40,
+            w * 0.5, h * 0.5, Math.max(w, h) * 0.72
           );
           grad.addColorStop(0, pal.c1);
           grad.addColorStop(0.5, pal.c2);
@@ -1949,18 +1716,13 @@
         }
       }
 
-      // =======================================================================
-      // BANK 3 — OP-1 ORIGINAL (AUTHENTIC OLED VECTOR SCREENCAP STYLE)
-      // =======================================================================
+      // BANK 3 — OP-1 ORIGINAL
       _op1Dial(ctx, x, y, r, normVal, color, semi = false) {
         const start = semi ? Math.PI : Math.PI * 0.78;
         const sweep = semi ? Math.PI : Math.PI * 1.44;
         ctx.save();
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.arc(x, y, r, start, start + sweep);
-        ctx.stroke();
+        ctx.strokeStyle = color; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(x, y, r, start, start + sweep); ctx.stroke();
         for (let i = 0; i <= 8; i++) {
           const a = start + (i / 8) * sweep;
           ctx.beginPath();
@@ -1969,33 +1731,24 @@
           ctx.stroke();
         }
         const ang = start + clamp(normVal, 0, 1) * sweep;
-        ctx.beginPath();
-        ctx.moveTo(x, y);
-        ctx.lineTo(x + Math.cos(ang) * (r - 2), y + Math.sin(ang) * (r - 2));
-        ctx.stroke();
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.arc(x, y, 2.2, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(ang) * (r - 2), y + Math.sin(ang) * (r - 2)); ctx.stroke();
+        ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, 2.2, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
 
       _op1Label(ctx, text, x, y, color, align = 'left', boxed = false) {
         ctx.save();
         ctx.font = '600 11px ui-monospace, SFMono-Regular, Menlo, monospace';
-        ctx.textAlign = align;
-        ctx.textBaseline = 'middle';
+        ctx.textAlign = align; ctx.textBaseline = 'middle';
         if (boxed) {
           const tw = ctx.measureText(text).width + 12;
           const bx = align === 'right' ? x - tw : (align === 'center' ? x - tw * 0.5 : x);
-          ctx.strokeStyle = color;
-          ctx.lineWidth = 1.4;
+          ctx.strokeStyle = color; ctx.lineWidth = 1.4;
           ctx.strokeRect(bx, y - 9, tw, 18);
           ctx.fillStyle = color;
           ctx.fillText(text, align === 'right' ? x - 6 : (align === 'center' ? x : x + 6), y + 0.5);
         } else {
-          ctx.fillStyle = color;
-          ctx.fillText(text, x, y);
+          ctx.fillStyle = color; ctx.fillText(text, x, y);
         }
         ctx.restore();
       }
@@ -2003,26 +1756,22 @@
       _op1BigNum(ctx, numStr, x, y, color, align = 'left', size = 34) {
         ctx.save();
         ctx.font = `200 ${size}px -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif`;
-        ctx.fillStyle = color;
-        ctx.textAlign = align;
-        ctx.textBaseline = 'middle';
+        ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'middle';
         ctx.fillText(numStr, x, y);
         ctx.restore();
       }
 
       _op1VertMeter(ctx, x, y, w, h, level, segs = 14, mode = 'coral') {
         const c = this.getOP1Colors();
-        const gap = 3;
-        const sh = (h - gap * (segs - 1)) / segs;
+        const gap = 3, sh = (h - gap * (segs - 1)) / segs;
         const active = Math.round(clamp(level, 0, 1) * segs);
         ctx.save();
         for (let i = 0; i < segs; i++) {
           const sy = y + h - (i + 1) * sh - i * gap;
-          const isOn = i < active;
-          let col = mode === 'coral'
+          const col = mode === 'coral'
             ? (i > segs * 0.65 ? c.coral : (i > segs * 0.3 ? c.blue : c.white))
             : (i > segs * 0.55 ? c.blue : c.white);
-          ctx.fillStyle = isOn ? col : 'rgba(237, 244, 255, 0.12)';
+          ctx.fillStyle = i < active ? col : 'rgba(237,244,255,0.12)';
           ctx.fillRect(x, sy, w, sh);
         }
         ctx.restore();
@@ -2039,9 +1788,7 @@
         ctx.translate(cx, cy);
         ctx.scale(s, s);
 
-        ctx.strokeStyle = c.white;
-        ctx.lineWidth = 1.75;
-        ctx.lineJoin = 'round';
+        ctx.strokeStyle = c.white; ctx.lineWidth = 1.75; ctx.lineJoin = 'round';
         ctx.beginPath();
         ctx.moveTo(-95, -52); ctx.lineTo(78, -52);
         ctx.quadraticCurveTo(106, -50, 110, -24);
@@ -2049,82 +1796,53 @@
         ctx.lineTo(-42, 34); ctx.lineTo(-46, 82); ctx.lineTo(-62, 82); ctx.lineTo(-66, 26); ctx.lineTo(-96, 10);
         ctx.lineTo(-116, -24); ctx.lineTo(-148, -14); ctx.lineTo(-154, -34); ctx.lineTo(-124, -56);
         ctx.lineTo(-114, -74); ctx.lineTo(-102, -56);
-        ctx.closePath();
-        ctx.stroke();
+        ctx.closePath(); ctx.stroke();
 
         ctx.beginPath();
         ctx.moveTo(108, -32);
         ctx.quadraticCurveTo(126, -12, 122 + Math.sin(this.time * 5) * 6, 16);
         ctx.stroke();
 
-        ctx.strokeStyle = c.blue;
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.moveTo(-128, -32);
-        ctx.quadraticCurveTo(-96, -28, -74, -22);
-        ctx.stroke();
+        ctx.strokeStyle = c.blue; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(-128, -32); ctx.quadraticCurveTo(-96, -28, -74, -22); ctx.stroke();
 
-        ctx.strokeStyle = c.mint;
-        ctx.lineWidth = 1.8;
-        ctx.beginPath();
-        ctx.ellipse(-52, -20, 22, 14, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.fillStyle = c.mint;
-        ctx.font = '300 15px ui-monospace, monospace';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText('0', -52, -19);
-
-        const rX = 4, rY = -8, rR = 30 + f.bass * 3.5;
+        const rX = 4, rY = -8, rR = 30 + f.bass * 7 + f.kickEnv * 8;
         ctx.save();
-        ctx.strokeStyle = c.white;
-        ctx.setLineDash([4, 4]);
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.arc(rX, rY, rR, 0, Math.PI * 2);
-        ctx.stroke();
+        ctx.strokeStyle = c.white; ctx.setLineDash([4, 4]); ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(rX, rY, rR, 0, Math.PI * 2); ctx.stroke();
         ctx.setLineDash([]);
         for (let i = 0; i < this.cwoParticles.length; i++) {
           const p = this.cwoParticles[i];
-          p.a += dt * p.sp * (1.2 + f.mid * 3.0 + KNOBS.ochre * 2.0);
+          p.a += dt * p.sp * (2.6 + f.bass * 5.0 + f.kickEnv * 6.0 + KNOBS.ochre * 3.0);
           const px = rX + Math.cos(p.a) * (p.r * (rR - 5));
           const py = rY + Math.sin(p.a * 1.2) * (p.r * (rR - 5));
           ctx.fillStyle = pArr[i & 3];
-          ctx.beginPath();
-          ctx.arc(px, py, 2.2, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.beginPath(); ctx.arc(px, py, 2.3 + f.kickEnv * 0.8, 0, Math.PI * 2); ctx.fill();
+        }
+        if (this.cwoWave > 0.05) {
+          ctx.strokeStyle = hexToRgba(c.mint, this.cwoWave * 0.75);
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.arc(rX, rY, rR + (1 - this.cwoWave) * 145, 0, Math.PI * 2); ctx.stroke();
         }
         ctx.restore();
 
-        ctx.strokeStyle = c.coral;
-        ctx.lineWidth = 1.7;
+        ctx.strokeStyle = c.coral; ctx.lineWidth = 1.7;
         ctx.beginPath();
         for (let i = 0; i <= 24; i++) {
           const t = i / 24;
           const ix = 42 + t * 44;
-          const iy = -14 + Math.sin(t * Math.PI * 4 + this.time * 4) * (10 + f.high * 6);
+          const iy = -14 + Math.sin(t * Math.PI * 4 + this.flowTime * 1.4) * (10 + f.high * 9 + f.snareEnv * 8);
           if (i === 0) ctx.moveTo(ix, iy); else ctx.lineTo(ix, iy);
         }
         ctx.stroke();
 
-        ctx.beginPath();
-        ctx.arc(92, -12, 12, 0, Math.PI * 2);
-        ctx.stroke();
-        for (let k = -8; k <= 8; k += 4) {
-          ctx.beginPath();
-          ctx.moveTo(83, -12 + k);
-          ctx.lineTo(101, -12 + k);
-          ctx.stroke();
-        }
-
         const td = this.audio.timeData;
-        ctx.strokeStyle = c.mint;
-        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = c.mint; ctx.lineWidth = 1.6 + f.kickEnv * 1.4;
         ctx.beginPath();
-        for (let i = 0; i <= 72; i++) {
-          const wx = -155 + (i / 72) * 310;
-          const samp = td ? (td[(i * 5) % td.length] - 128) / 128 : Math.sin(i * 0.4 + this.time * 6) * 0.15;
-          const wy = 96 + samp * (22 + f.energy * 26);
+        for (let i = 0; i <= 64; i++) {
+          const wx = -155 + (i / 64) * 310;
+          const samp = td ? (td[(i * 7) % td.length] - 128) / 128 : Math.sin(i * 0.4 + this.flowTime * 2) * 0.15;
+          const wy = 96 + samp * (28 + f.bass * 42 + f.kickEnv * 30);
           if (i === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
         }
         ctx.stroke();
@@ -2146,114 +1864,71 @@
       _drawOP1Nitro(f, dt) {
         const ctx = this.sctx, w = this.width, h = this.height;
         const c = this.getOP1Colors();
-        const horizonY = h * 0.43;
-        const cx = w * 0.5;
+        const horizonY = h * 0.43, cx = w * 0.5;
 
         ctx.save();
-        ctx.strokeStyle = c.white;
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = c.white; ctx.lineWidth = 1.5;
         ctx.beginPath();
-        const bldgs = [0.06, 0.11, 0.14, 0.19, 0.24, 0.28, 0.33, 0.38, 0.43, 0.48, 0.54, 0.59, 0.65, 0.70, 0.76, 0.82, 0.88, 0.94];
-        const hts   = [22, 48, 30, 62, 26, 44, 72, 34, 52, 28, 66, 38, 56, 26, 48, 34, 54, 20];
+        const bldgs = [0.06, 0.12, 0.18, 0.24, 0.30, 0.36, 0.42, 0.48, 0.54, 0.60, 0.66, 0.72, 0.78, 0.84, 0.90];
+        const hts   = [24, 50, 32, 62, 28, 46, 70, 34, 56, 30, 64, 38, 54, 28, 48];
         ctx.moveTo(0, horizonY);
         for (let i = 0; i < bldgs.length; i++) {
-          const bx = bldgs[i] * w, bw = w * 0.036, bh = hts[i] * (0.75 + f.high * 0.35);
+          const bx = bldgs[i] * w, bw = w * 0.038, bh = hts[i] * (0.75 + f.high * 0.35);
           ctx.lineTo(bx, horizonY); ctx.lineTo(bx, horizonY - bh); ctx.lineTo(bx + bw, horizonY - bh); ctx.lineTo(bx + bw, horizonY);
         }
-        ctx.lineTo(w, horizonY);
-        ctx.stroke();
+        ctx.lineTo(w, horizonY); ctx.stroke();
 
-        const cols = 10, rows = 9;
-        const scroll = (this.time * 1.8) % 1;
+        const cols = 10, rows = 8;
+        const scroll = (this.flowTime * 0.85) % 1;
         const fd = this.audio.freqData;
 
         for (let r = 0; r < rows; r++) {
           const t0 = Math.pow((r + scroll) / rows, 1.75);
           const t1 = Math.pow((r + 1 + scroll) / rows, 1.75);
-          const y0 = horizonY + t0 * (h - horizonY);
-          const y1 = horizonY + t1 * (h - horizonY);
-          const w0 = w * (0.14 + t0 * 0.92);
-          const w1 = w * (0.14 + t1 * 0.92);
+          const y0 = horizonY + t0 * (h - horizonY), y1 = horizonY + t1 * (h - horizonY);
+          const w0 = w * (0.14 + t0 * 0.92), w1 = w * (0.14 + t1 * 0.92);
           for (let colIdx = 0; colIdx < cols; colIdx++) {
-            const bin = fd ? fd[(colIdx * 14 + r * 5) % fd.length] / 255 : 0.2;
-            if (bin > 0.36) {
+            const bin = fd ? (fd[(colIdx * 12 + r * 5) % fd.length] / 255) * (1 + f.kickEnv * 0.65) : 0.2;
+            if (bin > 0.30) {
               const u0 = colIdx / cols - 0.5, u1 = (colIdx + 1) / cols - 0.5;
-              ctx.fillStyle = bin > 0.62 ? hexToRgba(c.mint, 0.36) : hexToRgba(c.blue, 0.26);
+              ctx.fillStyle = bin > 0.56 ? hexToRgba(c.mint, 0.48) : hexToRgba(c.blue, 0.32);
               ctx.beginPath();
               ctx.moveTo(cx + u0 * w0, y0); ctx.lineTo(cx + u1 * w0, y0);
               ctx.lineTo(cx + u1 * w1, y1); ctx.lineTo(cx + u0 * w1, y1);
-              ctx.closePath();
-              ctx.fill();
+              ctx.closePath(); ctx.fill();
             }
           }
         }
 
-        ctx.strokeStyle = c.blue;
-        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = c.blue; ctx.lineWidth = 1.4;
         for (let colIdx = 0; colIdx <= cols; colIdx++) {
           const u = colIdx / cols - 0.5;
-          ctx.beginPath();
-          ctx.moveTo(cx + u * w * 0.14, horizonY);
-          ctx.lineTo(cx + u * w * 1.06, h);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(cx + u * w * 0.14, horizonY); ctx.lineTo(cx + u * w * 1.06, h); ctx.stroke();
         }
         for (let r = 0; r <= rows; r++) {
           const t = Math.pow((r + scroll) / rows, 1.75);
           const y = horizonY + t * (h - horizonY);
-          ctx.beginPath();
-          ctx.moveTo(0, y);
-          ctx.lineTo(w, y);
-          ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
         }
 
-        const conW = Math.min(260, w * 0.34), conH = Math.min(115, h * 0.26);
-        ctx.fillStyle = c.bg;
-        ctx.strokeStyle = c.blue;
-        ctx.lineWidth = 1.8;
+        const conW = Math.min(250, w * 0.34), conH = Math.min(110, h * 0.26);
+        ctx.fillStyle = c.bg; ctx.strokeStyle = c.blue; ctx.lineWidth = 1.8;
         ctx.beginPath();
         ctx.moveTo(cx - conW * 0.5, h);
         ctx.quadraticCurveTo(cx - conW * 0.42, h - conH, cx, h - conH);
         ctx.quadraticCurveTo(cx + conW * 0.42, h - conH, cx + conW * 0.5, h);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
+        ctx.closePath(); ctx.fill(); ctx.stroke();
 
         const tilt = (KNOBS.blue - 0.5) * 26 + (f.bass * 8 * this.punchSide);
         const knobX = cx + tilt, knobY = h - conH * 0.58;
-        ctx.beginPath();
-        ctx.moveTo(cx, h - 8);
-        ctx.lineTo(knobX, knobY);
-        ctx.stroke();
-
-        ctx.fillStyle = c.bg;
-        ctx.strokeStyle = c.blue;
-        ctx.beginPath();
-        ctx.arc(knobX, knobY, 16, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.fillStyle = c.white;
-        ctx.font = '700 13px ui-monospace, monospace';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
+        ctx.beginPath(); ctx.moveTo(cx, h - 8); ctx.lineTo(knobX, knobY); ctx.stroke();
+        ctx.fillStyle = c.bg; ctx.strokeStyle = c.blue;
+        ctx.beginPath(); ctx.arc(knobX, knobY, 16, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = c.white; ctx.font = '700 13px ui-monospace, monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText('R', knobX, knobY + 0.5);
         ctx.restore();
 
-        const lx = Math.max(20, w * 0.045), by = h - 92;
-        this._op1Label(ctx, 'FF', lx, by - 12, c.mint);
-        const vals = [f.bass, f.mid, f.high, f.energy];
-        const mCols = [c.blue, c.mint, c.white, c.coral];
-        for (let i = 0; i < 4; i++) {
-          const ry = by + i * 18;
-          this._op1Label(ctx, String(4 + i), lx, ry, mCols[i]);
-          const on = Math.round(clamp(vals[i], 0.1, 1) * 10);
-          for (let k = 0; k < 10; k++) {
-            ctx.fillStyle = k < on ? mCols[i] : 'rgba(237,244,255,0.12)';
-            ctx.fillRect(lx + 18 + k * 9, ry - 4, 6, 8);
-          }
-        }
-
-        const rx = w - Math.max(20, w * 0.045);
+        const lx = Math.max(20, w * 0.045), rx = w - Math.max(20, w * 0.045);
         this._op1Label(ctx, 'FREQ', lx, h * 0.16, c.blue);
         this._op1Dial(ctx, lx + 28, h * 0.28, 22, KNOBS.blue, c.blue, true);
         this._op1Label(ctx, 'FREQ', rx, h * 0.16, c.coral, 'right');
@@ -2265,14 +1940,11 @@
         const c = this.getOP1Colors();
         const cx = w * 0.5, cy = h * 0.52;
         const s = Math.min(w / 620, h / 340);
-        const exp = 1 + f.bass * 0.16 + this.beatPulse * 0.08;
+        const exp = 1 + f.bass * 0.28 + f.kickEnv * 0.22;
 
         ctx.save();
-        ctx.translate(cx, cy);
-        ctx.scale(s, s);
-        ctx.lineWidth = 1.6;
-        ctx.lineJoin = 'round';
-
+        ctx.translate(cx, cy); ctx.scale(s, s);
+        ctx.lineWidth = 1.6; ctx.lineJoin = 'round';
         const iso = (x, y, z) => [(x - y) * 0.866, (x + y) * 0.5 - z];
         const drawIsoBox = (ox, oy, oz, dx, dy, dz, col) => {
           ctx.strokeStyle = col;
@@ -2289,60 +1961,33 @@
 
         drawIsoBox(-65, -28, -58 * exp, 130, 56, 14, c.blue);
         drawIsoBox(-54, -22, -22 * exp, 108, 44, 5, c.white);
-        ctx.strokeStyle = c.blue;
-        ctx.beginPath();
-        ctx.moveTo(...iso(-35, 0, -17 * exp)); ctx.lineTo(...iso(30, 0, -17 * exp));
-        ctx.moveTo(...iso(-10, -14, -17 * exp)); ctx.lineTo(...iso(-10, 14, -17 * exp));
-        ctx.stroke();
-
-        const [bx, by] = iso(-58, -42, 4 * exp);
-        ctx.strokeStyle = c.white;
-        ctx.beginPath();
-        ctx.ellipse(bx, by - 14, 10, 6, 0, 0, Math.PI * 2);
-        ctx.moveTo(bx - 10, by - 14); ctx.lineTo(bx - 10, by + 12);
-        ctx.moveTo(bx + 10, by - 14); ctx.lineTo(bx + 10, by + 12);
-        ctx.ellipse(bx, by + 12, 10, 6, 0, 0, Math.PI);
-        ctx.stroke();
 
         const [sx, sy] = iso(66, -34, 0);
         ctx.strokeStyle = c.white;
         ctx.beginPath();
-        for (let i = 0; i <= 30; i++) {
-          const t = i / 30;
-          const cxp = sx + Math.sin(t * Math.PI * 6) * 8;
-          const cyp = sy - 26 + t * 52;
+        for (let i = 0; i <= 26; i++) {
+          const t = i / 26;
+          const cxp = sx + Math.sin(t * Math.PI * 6 + this.flowTime * 2.2) * (8 + f.snareEnv * 6);
+          const cyp = sy - 26 + t * (52 + f.kickEnv * 14);
           if (i === 0) ctx.moveTo(cxp, cyp); else ctx.lineTo(cxp, cyp);
         }
         ctx.stroke();
 
         const [gx, gy] = iso(0, 0, 16 * exp);
-        const gr = 20 + f.mid * 5;
-        ctx.strokeStyle = c.mint;
-        ctx.beginPath();
-        ctx.ellipse(gx, gy, gr, gr * 0.58, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.ellipse(gx, gy, gr * 0.55, gr * 0.32, 0, 0, Math.PI * 2);
-        ctx.stroke();
+        const gr = 20 + f.bass * 12 + f.kickEnv * 10;
+        ctx.strokeStyle = c.mint; ctx.lineWidth = 1.6 + f.kickEnv * 1.8;
+        ctx.beginPath(); ctx.ellipse(gx, gy, gr, gr * 0.58, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(gx, gy, gr * 0.55, gr * 0.32, 0, 0, Math.PI * 2); ctx.stroke();
 
         drawIsoBox(-65, -28, 46 * exp, 130, 56, 16, c.white);
         drawIsoBox(-12, -10, 66 * exp, 24, 20, 8, c.coral);
-
-        ctx.strokeStyle = hexToRgba(c.blue, 0.55);
-        ctx.setLineDash([3, 3]);
-        ctx.beginPath();
-        ctx.moveTo(...iso(0, 0, -44 * exp)); ctx.lineTo(...iso(0, 0, 66 * exp));
-        ctx.stroke();
-        ctx.setLineDash([]);
         ctx.restore();
 
-        const lx = Math.max(22, w * 0.05);
+        const lx = Math.max(22, w * 0.05), rx = w - Math.max(22, w * 0.05);
         this._op1Label(ctx, 'TONE', lx, h * 0.22, c.blue);
         this._op1Dial(ctx, lx + 24, h * 0.34, 21, KNOBS.blue, c.blue);
         this._op1Label(ctx, 'PHONIC', lx, h * 0.62, c.mint);
         this._op1BigNum(ctx, String(Math.round(KNOBS.ochre * 99)).padStart(2, '0'), lx, h * 0.74, c.mint, 'left', 36);
-
-        const rx = w - Math.max(22, w * 0.05);
         this._op1Label(ctx, 'BAUD', rx, h * 0.22, c.white, 'right');
         this._op1BigNum(ctx, String(Math.round(12 + KNOBS.gray * 84)), rx, h * 0.34, c.white, 'right', 36);
         this._op1Label(ctx, 'TELEMATIC', rx, h * 0.62, c.coral, 'right', true);
@@ -2352,18 +1997,14 @@
       _drawOP1Punch(f, dt) {
         const ctx = this.sctx, w = this.width, h = this.height;
         const c = this.getOP1Colors();
-        const cx = w * 0.46, cy = h * 0.54;
+        const cx = w * 0.48, cy = h * 0.54;
         const s = Math.min(w / 620, h / 340);
-        const bob = Math.sin(this.time * 7.5) * (5 + f.bass * 9);
-        const jab = this.punchJab * (28 + KNOBS.orange * 26);
+        const bob = Math.sin(this.flowTime * 2.4) * (6 + f.bass * 14);
+        const jab = Math.max(this.punchJab, f.kickEnv, f.snareEnv) * (36 + KNOBS.orange * 32);
 
         ctx.save();
-        ctx.translate(cx, cy + bob);
-        ctx.scale(s, s);
-
-        ctx.strokeStyle = c.mint;
-        ctx.lineWidth = 2.0;
-        ctx.lineJoin = 'round';
+        ctx.translate(cx, cy + bob); ctx.scale(s, s);
+        ctx.strokeStyle = c.mint; ctx.lineWidth = 2.0; ctx.lineJoin = 'round';
         ctx.beginPath(); ctx.arc(0, -68, 22, 0, Math.PI * 2); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(-44, -36); ctx.lineTo(44, -36); ctx.lineTo(32, 54); ctx.lineTo(-32, 54); ctx.closePath(); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(-34, 34); ctx.lineTo(34, 34); ctx.stroke();
@@ -2372,104 +2013,109 @@
         const rightExt = this.punchSide > 0 ? jab : 0;
         const lxG = -52 - leftExt * 0.85, lyG = -18 - leftExt * 0.25;
         ctx.beginPath(); ctx.moveTo(-44, -32); ctx.lineTo(-68, 6); ctx.lineTo(lxG, lyG); ctx.stroke();
-
         const rxG = 56 + rightExt, ryG = -26 - rightExt * 0.2;
         ctx.beginPath(); ctx.moveTo(44, -32); ctx.lineTo(66, 2); ctx.lineTo(rxG, ryG); ctx.stroke();
 
         const drawGlove = (gx, gy, r) => {
-          ctx.fillStyle = c.bg;
-          ctx.strokeStyle = c.coral;
-          ctx.lineWidth = 2.2;
+          ctx.fillStyle = c.bg; ctx.strokeStyle = c.coral; ctx.lineWidth = 2.2;
           ctx.beginPath(); ctx.arc(gx, gy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
           ctx.beginPath(); ctx.arc(gx - r * 0.45, gy + r * 0.35, r * 0.42, 0, Math.PI * 2); ctx.stroke();
         };
-        drawGlove(lxG, lyG, 16);
-        drawGlove(rxG, ryG, 18 + this.punchJab * 3);
+        drawGlove(lxG, lyG, 16 + (this.punchSide < 0 ? f.snareEnv * 5 : 0));
+        drawGlove(rxG, ryG, 18 + (this.punchSide > 0 ? f.kickEnv * 6 : 0));
 
-        ctx.strokeStyle = c.blue;
-        ctx.lineWidth = 1.3;
-        ctx.beginPath();
-        ctx.moveTo(-18, -82); ctx.lineTo(-76, -104); ctx.lineTo(-110, -104);
-        ctx.moveTo(rxG + 14, ryG - 10); ctx.lineTo(rxG + 46, ryG - 32); ctx.lineTo(rxG + 78, ryG - 32);
-        ctx.stroke();
+        if (jab > 18) {
+          const ix = this.punchSide > 0 ? rxG + 20 : lxG - 20;
+          const iy = this.punchSide > 0 ? ryG : lyG;
+          ctx.strokeStyle = this.punchSide > 0 ? c.mint : c.blue;
+          ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.arc(ix, iy, 12 + (1 - this.punchJab) * 24, -0.8, 0.8); ctx.stroke();
+        }
         ctx.restore();
 
-        const lx = Math.max(22, w * 0.05);
+        const lx = Math.max(22, w * 0.05), rx = w - Math.max(22, w * 0.05);
         this._op1Label(ctx, 'FREQ', lx, h * 0.22, c.blue);
         this._op1Dial(ctx, lx + 24, h * 0.34, 21, KNOBS.blue, c.blue);
-        this._op1Label(ctx, 'PUNCH', lx, h * 0.62, c.mint);
-        this._op1BigNum(ctx, String(Math.round(KNOBS.ochre * 99)).padStart(2, '0'), lx, h * 0.74, c.mint, 'left', 36);
-
-        this._op1VertMeter(ctx, w * 0.74, h * 0.22, 16, h * 0.56, clamp(f.bass * 0.95 + this.punchJab * 0.3, 0.08, 1), 16, 'blue');
-
-        const rx = w - Math.max(22, w * 0.05);
-        this._op1Label(ctx, 'ROUNDS', rx, h * 0.22, c.white, 'right');
-        this._op1BigNum(ctx, String(Math.max(1, Math.round(KNOBS.gray * 12))).padStart(2, '0'), rx, h * 0.34, c.white, 'right', 36);
-        this._op1Label(ctx, 'POWER', rx, h * 0.62, c.coral, 'right');
-        this._op1BigNum(ctx, String(Math.round(KNOBS.orange * 99)).padStart(2, '0'), rx, h * 0.74, c.coral, 'right', 36);
+        this._op1Label(ctx, 'PUNCH', lx, h * 0.64, c.coral, 'left', true);
+        this._op1BigNum(ctx, String(Math.round(KNOBS.orange * 99)).padStart(2, '0'), lx, h * 0.76, c.coral, 'left', 36);
+        this._op1Label(ctx, 'POWER', rx, h * 0.20, c.mint, 'right');
+        this._op1VertMeter(ctx, rx - 24, h * 0.28, 18, h * 0.56, clamp(f.bass * 0.8 + f.kickEnv * 0.5, 0.08, 1), 16, 'blue');
       }
     }
 
     // =========================================================================
-    // 6. CONTROLLER, ENCODERS, BANKS, MIDI & SAFE EVENT WIRING
+    // 6. UI, ENCODERS, THEME, MIDI & MAIN ANIMATION LOOP
     // =========================================================================
-    const audioEngine = new AudioEngine();
-    const transEngine = new TransitionEngine();
-    let visEngine = null;
-    let autoSwitch = false;
-    let lastTime = performance.now();
-    let resizeTimer = null;
+    let audioEngine = null, transEngine = null, visEngine = null;
+    let autoSwitch = false, lastTime = performance.now(), resizeTimer = null;
 
     function updateKnobVisual(name) {
-      const val = KNOBS[name];
-      const deg = -135 + val * 270;
+      const val = clamp(KNOBS[name], 0, 1);
       const cap = document.getElementById(`cap-${name}`);
       const arc = document.getElementById(`arc-${name}`);
       const lbl = document.getElementById(`val-${name}`);
-      if (cap) cap.style.transform = `rotate(${deg}deg)`;
-      if (arc) arc.setAttribute('stroke-dasharray', `${(val * 127).toFixed(1)} 200`);
+      if (cap) cap.style.transform = `rotate(${-135 + val * 270}deg)`;
+      if (arc) arc.setAttribute('stroke-dasharray', `${val * 127} 200`);
       if (lbl) lbl.textContent = `${Math.round(val * 100)}%`;
-      audioEngine.applyKnobs();
+      if (audioEngine) audioEngine.applyKnobs();
     }
 
-    function initKnobs() {
-      ['blue', 'ochre', 'gray', 'orange'].forEach(name => {
+    function bindKnobs() {
+      document.querySelectorAll('.knob-wrap').forEach(wrap => {
+        const name = wrap.dataset.knob;
         updateKnobVisual(name);
-        const el = document.querySelector(`[data-knob="${name}"]`);
-        if (!el) return;
         let dragging = false, startY = 0, startVal = 0;
 
-        el.addEventListener('pointerdown', (e) => {
-          dragging = true;
-          startY = e.clientY;
-          startVal = KNOBS[name];
-          try { el.setPointerCapture(e.pointerId); } catch (err) {}
+        wrap.addEventListener('pointerdown', (e) => {
+          dragging = true; startY = e.clientY; startVal = KNOBS[name];
+          wrap.setPointerCapture(e.pointerId);
         });
-        el.addEventListener('pointermove', (e) => {
+        wrap.addEventListener('pointermove', (e) => {
           if (!dragging) return;
-          KNOBS[name] = clamp(startVal + (startY - e.clientY) * 0.005, 0, 1);
+          KNOBS[name] = clamp(startVal + (startY - e.clientY) * 0.006, 0, 1);
           updateKnobVisual(name);
         });
-        el.addEventListener('pointerup', () => { dragging = false; });
-        el.addEventListener('wheel', (e) => {
+        wrap.addEventListener('pointerup', () => { dragging = false; });
+        wrap.addEventListener('wheel', (e) => {
           e.preventDefault();
           KNOBS[name] = clamp(KNOBS[name] - e.deltaY * 0.0008, 0, 1);
           updateKnobVisual(name);
         }, { passive: false });
-        el.addEventListener('dblclick', () => {
-          KNOBS[name] = DEFAULT_KNOBS[name];
+        wrap.addEventListener('dblclick', () => {
+          KNOBS[name] = KNOB_DEFAULTS[name];
           updateKnobVisual(name);
           showToast(`RESET // ${name.toUpperCase()}`);
         });
       });
     }
 
+    function buildPaletteUI() {
+      const wrap = document.getElementById('palettePills');
+      if (!wrap) return;
+      wrap.innerHTML = '';
+      PALETTES.forEach((p, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'te-btn pal-btn' + (idx === 0 ? ' is-active' : '');
+        btn.dataset.pal = idx;
+        btn.innerHTML = `<span class="pal-dots">${p.arr.map(c => `<span class="pal-dot" style="background:${c};"></span>`).join('')}</span>${p.name}`;
+        btn.addEventListener('click', () => visEngine && visEngine.setPalette(idx));
+        wrap.appendChild(btn);
+      });
+    }
+
+    function updatePaletteUI() {
+      if (!visEngine) return;
+      document.querySelectorAll('.pal-btn').forEach(b => {
+        b.classList.toggle('is-active', parseInt(b.dataset.pal, 10) === visEngine.paletteIndex);
+      });
+    }
+
     function updateBankAndSceneUI() {
       if (!visEngine) return;
-      const s = SCENES[visEngine.sceneIndex];
-      document.getElementById('hudSceneCode').textContent = s.code;
-      document.getElementById('hudBankName').textContent = BANKS[s.bank];
-      document.getElementById('hudSceneName').textContent = s.name;
+      const sc = SCENES[visEngine.sceneIndex];
+      document.getElementById('hudSceneCode').textContent = sc.code;
+      document.getElementById('hudBankName').textContent = BANKS[sc.bank];
+      document.getElementById('hudSceneName').textContent = sc.name;
 
       document.querySelectorAll('.bank-btn').forEach(b => {
         b.classList.toggle('is-active', parseInt(b.dataset.bank, 10) === visEngine.activeBank);
@@ -2477,74 +2123,40 @@
 
       const grid = document.getElementById('sceneGrid');
       grid.innerHTML = '';
-      SCENES.filter(sc => sc.bank === visEngine.activeBank).forEach(sc => {
-        const active = sc.id === visEngine.sceneIndex;
+      SCENES.filter(s => s.bank === visEngine.activeBank).forEach(s => {
         const btn = document.createElement('button');
-        btn.className = `scene-btn te-btn ${active ? 'is-active' : ''}`;
-        btn.innerHTML = `
-          <div class="scene-btn-top">
-            <span>${sc.code} [${sc.key}]</span>
-            <span class="led ${active ? 'on-orange' : ''}"></span>
-          </div>
-          <span class="scene-btn-name">${sc.name}</span>
-        `;
-        btn.addEventListener('click', () => visEngine.setScene(sc.id));
+        btn.className = 'te-btn scene-btn' + (s.id === visEngine.sceneIndex ? ' is-active' : '');
+        btn.innerHTML = `<div class="scene-btn-top"><span>${s.code}</span><span>[${s.key}]</span></div><div class="scene-btn-name">${s.name}</div>`;
+        btn.addEventListener('click', () => visEngine.setScene(s.id));
         grid.appendChild(btn);
       });
     }
 
-    function updatePaletteUI() {
-      const container = document.getElementById('palettePills');
-      if (!container || !visEngine) return;
-      container.innerHTML = '';
-      PALETTES.forEach((p, idx) => {
-        const active = idx === visEngine.paletteIndex;
-        const btn = document.createElement('button');
-        btn.className = `pal-btn te-btn ${active ? 'is-active' : ''}`;
-        btn.innerHTML = `
-          <span class="pal-dots">
-            <span class="pal-dot" style="background:${p.c1};"></span>
-            <span class="pal-dot" style="background:${p.c2};"></span>
-            <span class="pal-dot" style="background:${p.c3};"></span>
-            <span class="pal-dot" style="background:${p.c4};"></span>
-          </span>
-          <span>${p.name}</span>
-        `;
-        btn.addEventListener('click', () => visEngine.setPalette(idx));
-        container.appendChild(btn);
-      });
-    }
-
-    function applyTheme(isDark, announce = false) {
+    function applyTheme(isDark) {
       document.body.classList.toggle('dark-mode', isDark);
       const btn = document.getElementById('btnThemeToggle');
       if (btn) btn.textContent = isDark ? '☀ LIGHT [D]' : '☾ DARK [D]';
-      try { localStorage.setItem('fieldvis05_theme', isDark ? 'dark' : 'light'); } catch (e) {}
-      if (announce) showToast(isDark ? 'THEME // DARK OBSIDIAN' : 'THEME // LIGHT MATTE');
+      safeStorage.set('fieldvis_theme', isDark ? 'dark' : 'light');
     }
 
     function toggleTheme() {
-      applyTheme(!document.body.classList.contains('dark-mode'), true);
+      const next = !document.body.classList.contains('dark-mode');
+      applyTheme(next);
+      showToast(next ? 'DARK HARDWARE MODE' : 'LIGHT HARDWARE MODE');
     }
 
-    function toggleLiveMode(force = null) {
-      const isLive = force !== null ? force : !document.body.classList.contains('live-mode');
-      document.body.classList.toggle('live-mode', isLive);
+    function toggleLiveMode(forceState = null) {
+      const next = forceState !== null ? forceState : !document.body.classList.contains('live-mode');
+      document.body.classList.toggle('live-mode', next);
       try {
-        if (isLive && document.documentElement.requestFullscreen) {
-          document.documentElement.requestFullscreen().catch(() => {});
-        } else if (!isLive && document.fullscreenElement && document.exitFullscreen) {
-          document.exitFullscreen().catch(() => {});
-        }
+        if (next && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+        else if (!next && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
       } catch (e) {}
       setTimeout(() => visEngine && visEngine.resize(), 80);
     }
 
     function connectMIDI() {
-      if (!navigator.requestMIDIAccess) {
-        showToast('WEB MIDI NOT SUPPORTED');
-        return;
-      }
+      if (!navigator.requestMIDIAccess) return showToast('WEB MIDI NOT SUPPORTED');
       navigator.requestMIDIAccess().then(midi => {
         const bind = () => {
           document.getElementById('ledMidi').classList.toggle('on-blue', midi.inputs.size > 0);
@@ -2552,14 +2164,13 @@
             input.onmidimessage = (msg) => {
               const [st, d1, d2] = msg.data;
               const cmd = st & 0xf0;
-              if ((cmd === 0x90 && d2 > 0) || cmd === 0xc0) {
-                visEngine.setScene(d1 % SCENES.length);
-              } else if (cmd === 0xb0) {
+              if ((cmd === 0x90 && d2 > 0) || cmd === 0xc0) visEngine.setScene(d1 % SCENES.length);
+              else if (cmd === 0xb0) {
                 const v = d2 / 127;
                 if (d1 === 1 || d1 === 74) { KNOBS.blue = v; updateKnobVisual('blue'); }
                 else if (d1 === 2 || d1 === 71) { KNOBS.ochre = v; updateKnobVisual('ochre'); }
                 else if (d1 === 3 || d1 === 91) { KNOBS.gray = v; updateKnobVisual('gray'); }
-                else if (d1 === 4 || d1 === 7) { KNOBS.orange = v; updateKnobVisual('orange'); }
+                else if (d1 === 4 || d1 === 7)  { KNOBS.orange = v; updateKnobVisual('orange'); }
               }
             };
           });
@@ -2573,47 +2184,57 @@
     function loop(now) {
       requestAnimationFrame(loop);
       try {
-        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
         lastTime = now;
 
         audioEngine.update(autoSwitch, (reason) => {
           visEngine.setScene(visEngine.sceneIndex + 1);
           showToast(reason);
         });
-
-        if (visEngine) visEngine.render(dt);
+        visEngine.render(dt);
 
         const f = audioEngine.features;
-        const bar = document.getElementById('hudEnergyBar');
-        if (bar) bar.style.width = `${clamp(f.energy * 100, 4, 100)}%`;
-        if (f.isBeat) {
-          const led = document.getElementById('ledBeat');
-          if (led) {
-            led.classList.add('on-orange');
-            setTimeout(() => led.classList.remove('on-orange'), 90);
-          }
-        }
-      } catch (e) {
-        // Keep RAF alive even if a transient frame error occurs
-      }
+        document.getElementById('hudEnergyBar').style.width = `${clamp(f.energy * 100, 4, 100)}%`;
+        document.getElementById('hudBassBar').style.width = `${clamp(f.bass * 100, 4, 100)}%`;
+        document.getElementById('ledKick').classList.toggle('on-orange', f.kickEnv > 0.35);
+        document.getElementById('hudKickLed').classList.toggle('on-orange', f.kickEnv > 0.35);
+        document.getElementById('ledSnare').classList.toggle('on-mint', f.snareEnv > 0.35);
+      } catch (e) {}
     }
 
     window.onload = function () {
-      try {
-        if (localStorage.getItem('fieldvis05_theme') === 'dark') applyTheme(true, false);
-      } catch (e) {}
+      applyTheme(safeStorage.get('fieldvis_theme', 'dark') === 'dark');
 
-      initKnobs();
-      const canvas = document.getElementById('visCanvas');
-      visEngine = new VisualEngine(canvas, audioEngine, transEngine);
+      audioEngine = new AudioEngine();
+      transEngine = new TransitionEngine();
+      visEngine   = new VisualEngine(document.getElementById('visCanvas'), audioEngine, transEngine);
+
+      bindKnobs();
+      buildPaletteUI();
       updateBankAndSceneUI();
-      updatePaletteUI();
 
-      // Debounced window resize listener (no ResizeObserver layout loops)
       window.addEventListener('resize', () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => visEngine && visEngine.resize(), 120);
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => visEngine && visEngine.resize(), 100);
       });
+
+      // Global Sensitivity & Mic Gain Sync
+      const syncSens = (val) => {
+        audioEngine.inputGain = val;
+        if (audioEngine.micGainNode) audioEngine.micGainNode.gain.value = val;
+        document.getElementById('globalSensVal').textContent = `${val.toFixed(1)}×`;
+      };
+      document.getElementById('globalSensSlider').addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        syncSens(v);
+        document.getElementById('micGainSlider').value = v;
+      });
+      document.getElementById('micGainSlider').addEventListener('input', (e) => {
+        const v = parseFloat(e.target.value);
+        syncSens(v);
+        document.getElementById('globalSensSlider').value = v;
+      });
+      document.getElementById('btnMicConnect').addEventListener('click', () => audioEngine.connectMic());
 
       // Interactive OLED Pointer
       const oled = document.getElementById('oledContainer');
@@ -2639,24 +2260,21 @@
       window.addEventListener('pointerup', () => { visEngine.pointer.down = false; });
       oled.addEventListener('pointerleave', () => { visEngine.pointer.active = false; });
 
-      // Engage Audio Overlay
       document.getElementById('btnStartEngine').addEventListener('click', () => {
         document.getElementById('startOverlay').classList.add('hidden');
         audioEngine.startSynth();
-        showToast('DUST & DREAMS ENGAGED');
+        showToast('TURBO D&B ENGINE ENGAGED');
       });
 
-      // Bank Pills
       document.querySelectorAll('.bank-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const bank = parseInt(btn.dataset.bank, 10);
           visEngine.activeBank = bank;
-          const firstInBank = SCENES.find(s => s.bank === bank);
-          if (firstInBank) visEngine.setScene(firstInBank.id);
+          const first = SCENES.find(s => s.bank === bank);
+          if (first) visEngine.setScene(first.id);
         });
       });
 
-      // Source Selector
       document.querySelectorAll('.source-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const src = btn.dataset.source;
@@ -2668,7 +2286,6 @@
           });
           btn.classList.add('is-active');
           btn.querySelector('.led').classList.add('on-orange');
-
           document.getElementById('panelSynth').classList.toggle('hidden', src !== 'synth');
           document.getElementById('panelMic').classList.toggle('hidden', src !== 'mic');
           document.getElementById('panelFile').classList.toggle('hidden', src !== 'file');
@@ -2676,7 +2293,6 @@
         });
       });
 
-      // Transition Buttons
       document.querySelectorAll('.trans-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           transEngine.mode = btn.dataset.trans;
@@ -2687,15 +2303,13 @@
         });
       });
 
-      // Momentary MOSH & PULSE Triggers
-      const fireMosh = () => { transEngine.trigger(visEngine.sceneCanvas, 'mosh'); showToast('⚡ PIXEL MOSH'); };
+      const fireMosh  = () => { transEngine.trigger(visEngine.sceneCanvas, 'mosh'); showToast('⚡ PIXEL MOSH'); };
       const firePulse = () => { visEngine.triggerPulse(0.5, 0.5); showToast('💧 PULSE / BLOOM'); };
       document.getElementById('btnMoshTrigger').addEventListener('click', fireMosh);
       document.getElementById('btnLiveMosh').addEventListener('click', fireMosh);
       document.getElementById('btnPulseTrigger').addEventListener('click', firePulse);
       document.getElementById('btnLivePulse').addEventListener('click', firePulse);
 
-      // Auto-Switch, Mutate, MIDI, Theme, Live Mode
       document.getElementById('btnAutoSwitch').addEventListener('click', () => {
         autoSwitch = !autoSwitch;
         document.getElementById('ledAutoSwitch').classList.toggle('on-mint', autoSwitch);
@@ -2710,7 +2324,6 @@
       document.getElementById('btnExitLive').addEventListener('click', () => toggleLiveMode(false));
       document.getElementById('btnLiveNext').addEventListener('click', () => visEngine.setScene(visEngine.sceneIndex + 1));
 
-      // Synth Controls
       document.getElementById('btnSynthPlay').addEventListener('click', () => {
         document.getElementById('startOverlay').classList.add('hidden');
         if (audioEngine.synthPlaying) audioEngine.stopSynth();
@@ -2718,13 +2331,6 @@
       });
       document.getElementById('btnSynthPattern').addEventListener('click', () => audioEngine.cyclePattern());
 
-      // Mic Controls
-      document.getElementById('btnMicConnect').addEventListener('click', () => audioEngine.connectMic());
-      document.getElementById('micGainSlider').addEventListener('input', (e) => {
-        audioEngine.inputGain = parseFloat(e.target.value);
-      });
-
-      // Audio File + Drag-and-Drop
       const audioPlayer = document.getElementById('audioPlayer');
       const loadAudioFile = (file) => {
         if (!file) return;
@@ -2753,13 +2359,11 @@
       oled.addEventListener('dragover', (e) => { e.preventDefault(); oled.classList.add('drag-over'); });
       oled.addEventListener('dragleave', () => oled.classList.remove('drag-over'));
       oled.addEventListener('drop', (e) => {
-        e.preventDefault();
-        oled.classList.remove('drag-over');
+        e.preventDefault(); oled.classList.remove('drag-over');
         const file = e.dataTransfer.files[0];
         if (file && file.type.startsWith('audio/')) loadAudioFile(file);
       });
 
-      // Keyboard Shortcuts
       window.addEventListener('keydown', (e) => {
         if (e.target.tagName === 'INPUT') return;
         if (e.key >= '1' && e.key <= '9') visEngine.setScene(parseInt(e.key, 10) - 1);
@@ -2776,6 +2380,7 @@
         else if (e.key === 'Escape' && document.body.classList.contains('live-mode')) toggleLiveMode(false);
       });
 
+      lastTime = performance.now();
       requestAnimationFrame(loop);
     };
   </script>
